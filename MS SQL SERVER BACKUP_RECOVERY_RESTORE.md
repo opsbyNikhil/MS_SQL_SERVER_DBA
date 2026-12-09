@@ -131,8 +131,13 @@ A transaction log backup captures transaction log records generated since the pr
 - If log backups are not taken regularly in FULL recovery, the transaction log can continue growing.
 
 > **Interview Answer:**
-> A transaction log backup captures log records since the previous log backup and is used for point-in-time recovery. In FULL recovery, I schedule log backups based on the business RPO, for example every 5 or 15 minutes if the requirement demands it. I also monitor log backup failures and log-reuse waits to prevent uncontrolled log growth.
-
+> A transaction log backup captures log records since the previous log backup and is used for point-in-time recovery. In FULL recovery, I schedule log backups based on the business RPO, for example Example:
+> Suppose:
+> - 10:00 AM – Full Backup taken.
+> - 11:00 AM – Transaction Log Backup 1 taken.
+> - 12:00 PM – Transaction Log Backup 2 taken.
+> - 12:30 PM – Database failure occurs.
+`
 ```sql
 BACKUP LOG AdventureWorks2016
 TO DISK = 'C:\SQL_BACKUPS\Adventureworks_log1.trn'
