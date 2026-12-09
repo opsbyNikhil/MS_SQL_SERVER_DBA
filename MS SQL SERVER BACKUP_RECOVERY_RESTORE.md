@@ -336,12 +336,26 @@ SQL Server supports three major types of restore operations:
 >
 > It restores all the data and database objects captured in that backup. If the database already exists, we can overwrite it using the appropriate restore options. If the database does not exist, SQL Server creates it during the restore process.
 
+
+
 **Restore full backup with NORECOVERY**
+
+> When I restore a full database backup using WITH NORECOVERY, SQL Server keeps the database in the RESTORING state. It allows me to apply additional differential or transaction log backups before completing the restoration.
 
 ```sql
 RESTORE DATABASE AdventureWorks2016
 FROM DISK = 'C:\SQL_BACKUPS\Adventureworks_full.bak'
 WITH NORECOVERY;
+```
+
+**Restore full backup with RECOVERY**
+
+> When I restore a full database backup using WITH RECOVERY, SQL Server completes the restoration process and brings the database online. It is used when I only need to restore the full backup and don't have any additional differential or transaction log backups to apply
+
+```sql
+RESTORE DATABASE AdventureWorks2016
+FROM DISK = 'C:\SQL_BACKUPS\Adventureworks_full.bak'
+WITH RECOVERY;
 ```
 
 ### Differential Backup Restore
