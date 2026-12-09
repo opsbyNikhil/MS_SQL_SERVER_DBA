@@ -132,12 +132,13 @@ A transaction log backup captures transaction log records generated since the pr
 
 > **Interview Answer:**
 > A transaction log backup captures log records since the previous log backup and is used for point-in-time recovery. In FULL recovery, I schedule log backups based on the business RPO, for example Example:
-> Suppose:
+
+> Suppose
 > - 10:00 AM – Full Backup taken.
 > - 11:00 AM – Transaction Log Backup 1 taken.
 > - 12:00 PM – Transaction Log Backup 2 taken.
 > - 12:30 PM – Database failure occurs.
-`
+
 ```sql
 BACKUP LOG AdventureWorks2016
 TO DISK = 'C:\SQL_BACKUPS\Adventureworks_log1.trn'
@@ -226,7 +227,7 @@ The recovery model controls how transactions are logged and which backup and res
 - Point-in-time recovery has limitations when a log backup contains minimally logged operations; recovery may require restoring to the end of that log backup.
 
 > **Interview Answer:**
-> "BULK_LOGGED is similar to FULL recovery but can minimally log certain bulk operations. It can help reduce log generation during eligible bulk activities. However, it has point-in-time recovery limitations for a log backup containing minimally logged operations, so I use it carefully and according to the recovery plan."
+> "Bulk-Logged Recovery Model minimizes transaction log usage for certain bulk operations by logging less information about those operations. It helps improve the performance of bulk data operations while still supporting transaction log backups."
 
 > **Important – Log-Chain Point:**
 > If a database is changed from FULL to SIMPLE, the existing log backup chain is broken. If it is later changed back to FULL, take a data backup to start a new log backup chain before relying on log backups for recovery.
