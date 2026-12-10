@@ -18,6 +18,7 @@ Internally, it performs checks equivalent to `DBCC CHECKALLOC`, `DBCC CHECKTABLE
 - **DBCC CHECKTABLE:** Checks the integrity of pages and structures belonging to a table or indexed view.
 - **DBCC CHECKCATALOG:** Checks catalog consistency in the database.
 
+
 ### Syntax
 
 ```sql
