@@ -15,6 +15,25 @@ locks on resources that the other sessions need. SQL Server
 automatically detects the deadlock and selects one transaction as the
 victim to resolve it.
 
+The victim transaction is rolled back, allowing the remaining transaction to continue.
+
+## Example
+
+Consider two transactions.
+
+| Transaction 1 | Transaction 2 |
+|---|---|
+| Locks Table A | Locks Table B |
+| Requests Table B | Requests Table A |
+
+Transaction 1 waits for Transaction 2.
+
+Transaction 2 waits for Transaction 1.
+
+This creates a circular dependency, resulting in a deadlock.
+
+
+
 ### Q2. What are the types of deadlocks?
 
 Common deadlock categories based on resources or execution mechanisms
