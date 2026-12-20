@@ -14,6 +14,14 @@
 - [Transaction Log Restore](#Transaction-Log-Restore)
 - [Tail-Log Restore](#Tail-Log-Restore)
 - [WITH NORECOVERY](#WITH-NORECOVERY)
+- [WITH RECOVERY](#WITH-RECOVERY)
+- [INDEXES](#INDEXES)
+- [PAGE-RESTORE](#PAGE-RESTORE)
+- [FILE-FILEGROUP RESTORE](#FILE-FILEGROUP-RESTORE)
+- [Point-in-Time Recovery in SQL Server?](#Point-in-Time-Recovery-in-SQL-Server)
+- [STOPAT in SQL Server](#STOPAT-in-SQL-Server)
+- [Fixed Database Roles in SQL Server](#Fixed-Database-Roles-in-SQL-Server)
+- [User-Defined Database Roles in SQL Server](#User-Defined-Database-Roles-in-SQL-Server)
 
 # 1. Full Database Backup
 
@@ -510,7 +518,7 @@ ON Employee(EmpName, City);
 
 ---
 
-# FILE / FILEGROUP RESTORE
+# FILE FILEGROUP RESTORE
 
 ## File Restore in SQL Server Interview-ready answer:
 
@@ -572,7 +580,7 @@ WITH
 
 ---
 
-# STOPAT in SQL Server Interview-ready answer:
+# STOPAT in SQL Server
 
 - STOPAT is an option used with the RESTORE LOG command to specify the exact date and time up to which we want to restore the database.
 
@@ -588,7 +596,7 @@ WITH
     RECOVERY;
 ```
 
-# Fixed Database Roles in SQL Server Interview-ready answer:
+# Fixed Database Roles in SQL Server
 
 - Fixed Database Roles are predefined database-level roles available in SQL Server with a specific set of permissions.
 
@@ -599,7 +607,7 @@ WITH
 | Role                | Purpose                                                           |
 | ------------------- | ----------------------------------------------------------------- |
 | `db_owner`          | Has full control over the database.                               |
-| `db_securityadmin`  | Manages database permissions and role membership.                 |
+| `db_securityadmin`  | Manages database permissions and role membership.       -          |
 | `db_accessadmin`    | Adds or removes database access for logins.                       |
 | `db_backupoperator` | Can back up the database.                                         |
 | `db_ddladmin`       | Can execute DDL commands such as CREATE, ALTER and DROP.          |
@@ -652,7 +660,7 @@ DROP MEMBER Rahul;
 
 ---
 
-# User-Defined Database Roles in SQL Server Interview-ready answer:
+# User-Defined Database Roles in SQL Server
 
 - User-Defined Database Roles are custom roles created by DBAs to manage database permissions according to business requirements.
 
