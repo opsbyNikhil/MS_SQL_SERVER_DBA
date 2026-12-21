@@ -16,12 +16,29 @@
 - [WITH NORECOVERY](#WITH-NORECOVERY)
 - [WITH RECOVERY](#WITH-RECOVERY)
 - [INDEXES](#INDEXES)
+- [EXTENTS](#EXTENTS)
 - [PAGE-RESTORE](#PAGE-RESTORE)
 - [FILE-FILEGROUP RESTORE](#FILE-FILEGROUP-RESTORE)
 - [Point-in-Time Recovery in SQL Server?](#Point-in-Time-Recovery-in-SQL-Server)
 - [STOPAT in SQL Server](#STOPAT-in-SQL-Server)
 - [Fixed Database Roles in SQL Server](#Fixed-Database-Roles-in-SQL-Server)
 - [User-Defined Database Roles in SQL Server](#User-Defined-Database-Roles-in-SQL-Server)
+- [SQL Server Agent](#SQL-Server-Agent)
+  - [**SQL Server Agent Jobs**](#SQL-Server-Agent-Jobs)
+  - [**SQL Server Agent Schedules**](#SQL-Server-Agent-Schedules)
+  - [**SQL Server Agent Job Activity Monitor**](#SQL-Server-Agent-Job-Activity-Monitor)
+  - [**SQL Server Agent Alerts**](#SQL-Server-Agent-Alerts)
+  - [**SQL Server Agent Operators**](#SQL-Server-Agent-Operators)
+  - [**SQL Server Agent Security**](#SQL-Server-Agent-Security)
+- [Maintenance Plan in SQL Server](#Maintenance-Plan-in-SQL-Server)
+- [Types of System Databases in SQL Server](#Types-of-System-Databases-in-SQL-Server)
+  - [**1. Master Database**](#1-Master-Database) 
+  - [**2. Model Database**](#2-Model-Database)
+  - [**3. MSDB Database**](#3-MSDB-Database)
+  - [**4. TempDB Database**](#4-TempDB-Database)
+
+
+
 
 # 1. Full Database Backup
 
@@ -506,6 +523,30 @@ ON Employee(EmpName, City);
 
 ---
 
+# EXTENTS
+
+## Extents in SQL Server
+
+- In SQL Server, an extent is a collection of 8 physically continuous data pages. Each page is 8 KB in size, so one extent occupies 64 KB.
+
+- SQL Server uses extents to manage the allocation of storage space for database objects such as tables and indexes.
+
+> There are two types of extents:
+- 1. Uniform Extent: All 8 pages belong to the same database object.
+- 2. Mixed Extent: Pages can belong to different database objects.
+
+> Important Points:
+- 1 Page = 8 KB.
+- 1 Extent = 8 Pages.
+- 1 Extent = 64 KB.
+- 1 MB = 16 Extents.
+
+> If the interviewer asks: What is the difference between a page and an extent?
+
+- A page is the smallest unit of data storage in SQL Server, whereas an extent is a collection of 8 pages used for space allocation.
+
+---
+
 # PAGE RESTORE
 
 ## Page Restore in SQL Server 
@@ -717,3 +758,279 @@ ADD MEMBER Rahul;
 GO
 ```
 
+---
+
+# SQL Server Agent
+
+## **SQL Server Agent Jobs**
+
+
+- SQL Server Agent Jobs are used to automate routine database administration activities without manual intervention.
+
+- As a DBA, I use SQL Server Agent Jobs to automate tasks such as database backups, index maintenance, database integrity checks, transaction log backups, and scheduled SQL scripts.
+
+- A job consists of one or more steps, and each step performs a specific task.
+
+> We can create jobs using two methods:
+
+1. Graphical User Interface (SSMS).
+2. T-SQL scripts using stored procedures in the msdb database.
+
+| Stored Procedure   | Purpose                      |
+| ------------------ | ---------------------------- |
+| sp_add_job         | Creates a job                |
+| sp_add_jobstep     | Adds a job step              |
+| sp_add_schedule    | Creates a schedule           |
+| sp_attach_schedule | Attaches a schedule to a job |
+| sp_add_jobserver   | Assigns a job to a server    |
+| sp_start_job       | Starts a job manually        |
+| sp_stop_job        | Stops a running job          |
+
+---
+
+## **SQL Server Agent Schedules**
+
+- SQL Server Agent Schedules define when and how frequently a SQL Server Agent Job should execute.
+
+- Using schedules, we can configure jobs to run at specific times or recurring intervals without manual intervention.
+
+> Types of Schedules:
+
+1. **One-time:** Executes the job only once at a specified date and time.
+2. **Recurring:** Executes the job repeatedly based on the configured frequency.
+3. Start whenever SQL Server Agent starts: Executes the job when the SQL Server Agent service starts.
+4. Start whenever the CPUs become idle: Executes the job when the CPU reaches the configured idle condition.
+
+**Example:**
+
+- If I want to take a full database backup every day at 12 AM, I create a SQL Server Agent Job, configure the backup command as a job step, and attach a daily schedule at midnight.
+
+> If the interviewer asks: Can multiple jobs use the same schedule?
+
+- Yes. SQL Server Agent allows a single schedule to be shared by multiple jobs.
+
+---
+
+## **SQL Server Agent Job Activity Monitor**
+
+- SQL Server Agent Job Activity Monitor is used to monitor the execution status and activity of SQL Server Agent Jobs.
+
+- As a DBA, I use Job Activity Monitor to check whether jobs are running, completed successfully, failed, or are scheduled to execute.
+
+- It helps identify job failures and investigate issues related to automated database maintenance activities.
+
+> What information can you check
+>
+- Job Name.
+- Last Run Date and Time.
+- Last Run Outcome.
+- Next Run Date and Time.
+- Current Execution Status.
+- Whether the job is enabled or disabled.
+
+> How do you access it?
+
+In **SSMS:**
+1. Connect to SQL Server.
+2. Expand SQL Server Agent.
+3. Right-click SQL Server Agent.
+4. Select Job Activity Monitor.
+5. Review the job execution status.
+If the interviewer asks: What will you do if a SQL Agent Job fails?
+
+>I follow these troubleshooting steps:
+
+1. Open SQL Server Agent Job Activity Monitor.
+2. Identify the failed job.
+3. Check the job history for the failure message.
+4. Identify the failed job step.
+5. Verify the SQL query, permissions, disk space, and connectivity.
+6. Fix the issue and execute the job again.
+7. Monitor the job to confirm successful execution.
+
+---
+
+## **SQL Server Agent Alerts**
+
+- SQL Server Agent Alerts are used to automatically notify DBAs when specific events or error conditions occur in SQL Server.
+
+- Alerts can be configured based on SQL Server error numbers, severity levels, and performance conditions.
+
+- They help DBAs proactively identify database issues and take corrective action before they affect application availability.
+
+> Types of Alerts:
+1. **SQL Server Event Alerts:** Triggered based on SQL Server error numbers or severity levels.
+2. **Performance Condition Alerts:** Triggered when a specific performance counter reaches a configured threshold.
+3. **WMI Event Alerts:** Triggered when a specific Windows Management Instrumentation event occurs.
+
+>Examples:
+- **Severity 16:** General errors that can be corrected by the user.
+- **Severity 17:** Insufficient resources.
+- **Severity 18:** Nonfatal internal errors.
+- **Severity 19:** Resource-related errors.
+- **Severity 20–25:** Serious errors that may affect database operations or server stability.
+
+> If the interviewer asks: How do you configure an alert?
+
+1. Expand SQL Server Agent in SSMS.
+2. Right-click Alerts.
+3. Select New Alert.
+4. Provide the alert name.
+5. Select the alert type.
+6. Configure the error number or severity.
+7. Configure the notification.
+8. Save the alert.
+
+---
+
+## **SQL Server Agent Operators**
+
+- SQL Server Agent Operators are individuals or groups configured to receive notifications from SQL Server Agent.
+
+- As a DBA, I configure operators to receive email notifications when a SQL Server Agent Job fails, succeeds, or when a specific alert is triggered.
+
+- Operators help ensure that the responsible DBA or support team is informed about critical database events.
+
+**Example:**
+
+- Suppose a scheduled transaction log backup job fails at midnight.
+
+- I configure an operator with an email address and associate that operator with the job's failure notification.
+
+- When the job fails, SQL Server Agent automatically sends an email notification to the configured operator.
+
+> How do you configure an Operator?
+
+1. Expand SQL Server Agent.
+2. Right-click Operators.
+3. Select New Operator.
+4. Enter the operator name.
+5. Provide the email address.
+6. Save the configuration.
+
+---
+
+## **SQL Server Agent Security**
+
+- SQL Server Agent Security controls who can access, manage, execute, and administer SQL Server Agent Jobs.
+
+- SQL Server provides three fixed database roles in the msdb database to manage SQL Server Agent permissions.
+
+**Types of SQL Server Agent Roles:**
+
+| Role                 | Description                                                             |
+| -------------------- | ----------------------------------------------------------------------- |
+| SQLAgentUserRole     | Can create and manage their own jobs.                                   |
+| SQLAgentReaderRole   | Can view all jobs and job history, and manage their own jobs.           |
+| SQLAgentOperatorRole | Can view and execute jobs, stop running jobs, and manage job execution. |
+
+---
+
+# Maintenance Plan in SQL Server
+
+- A Maintenance Plan is a graphical tool in SQL Server Management Studio used to automate routine database maintenance activities.
+
+- As a DBA, I use maintenance plans to schedule and automate tasks such as database backups, index maintenance, database integrity checks, and cleanup of old backup files.
+
+- Maintenance Plans internally use SQL Server Integration Services (SSIS) packages and SQL Server Agent Jobs to execute scheduled maintenance activities.
+
+**Common Maintenance Plan Tasks:**
+
+| Maintenance Task                   | Purpose                                                                    |
+| ---------------------------------- | -------------------------------------------------------------------------- |
+| Check Database Integrity           | Checks the logical and physical integrity of databases using DBCC CHECKDB. |
+| Back Up Database (Full)            | Takes a complete database backup.                                          |
+| Back Up Database (Differential)    | Backs up changes since the last full backup.                               |
+| Back Up Database (Transaction Log) | Backs up transaction log records.                                          |
+| Rebuild Index                      | Rebuilds indexes to address fragmentation.                                 |
+| Reorganize Index                   | Reorganizes index pages to reduce fragmentation.                           |
+| Update Statistics                  | Updates statistics used by the query optimizer.                            |
+| History Cleanup                    | Removes old SQL Server Agent and maintenance history.                      |
+| Maintenance Cleanup                | Deletes old backup and maintenance files.                                  |
+
+
+**If the interviewer asks: How do you create a Maintenance Plan?**
+
+1. Connect to SQL Server Management Studio.
+2. Expand Management.
+3. Right-click Maintenance Plans.
+4. Select Maintenance Plan Wizard.
+5. Provide a maintenance plan name.
+6. Select the required maintenance tasks.
+7. Configure the task properties.
+8. Configure the schedule.
+9. Finish the wizard.
+
+---
+
+# Types of System Databases in SQL Server
+
+- SQL Server contains four main system databases: master, model, msdb, and tempdb.
+
+- These databases store important system-level information and support SQL Server operations.
+
+- There are also Resource and Distribution databases, which serve specific purposes.
+
+> Let's discuss the main four system databases.
+
+## **1. Master Database**
+
+- The master database stores the system-level information required for SQL Server to operate.
+
+> It contains information about:
+
+- Server-level logins.
+- Database information and file locations.
+- Linked servers.
+- System configuration settings.
+- Endpoints.
+
+> Interview Point:
+
+- If the master database becomes corrupted or unavailable, SQL Server may not start properly because it depends on master database information.
+
+## **2. Model Database**
+
+- The model database acts as a template for creating new user databases.
+
+- Whenever we create a new database, SQL Server uses the model database as the template for its initial structure and settings.
+
+>Interview Point:
+
+- If we create objects or configure settings in the model database, those changes can be inherited by newly created databases.
+
+## **3. MSDB Database**
+- The msdb database stores information related to SQL Server Agent and database maintenance activities.
+
+> It contains:
+
+- SQL Server Agent Jobs.
+- Job Schedules.
+- Job History.
+- Alerts.
+- Operators.
+- Backup and Restore History.
+- Maintenance Plan Information.
+- Database Mail Information.
+
+> Interview Point:
+
+- If the msdb database is unavailable, SQL Server Agent functionality and job execution can be affected.
+
+## **4. TempDB Database**
+
+- TempDB is a temporary system database used to store temporary objects and intermediate results during SQL Server operations.
+
+> It is commonly used for:
+
+- Temporary Tables.
+- Table Variables.
+- Temporary Stored Procedures.
+- Sorting Operations.
+- Hash Operations.
+- Intermediate Query Results.
+- Row Versioning.
+
+>Interview Point:
+
+- TempDB is recreated every time SQL Server starts, and all temporary objects and data stored in it are lost when the SQL Server service restarts.
