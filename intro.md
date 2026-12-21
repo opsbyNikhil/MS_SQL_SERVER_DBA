@@ -94,21 +94,21 @@
 
 > Generally, we use three major types of backups.
 
-1. Full Backup:
+**1. Full Backup:**
 
 - A Full Backup captures the entire database, including the data required to restore the database to the backup point.
 
-2. Differential Backup:
+**2. Differential Backup:**
 
 - A Differential Backup captures the data that has changed since the most recent Full Backup.
 
-3. Transaction Log Backup:
+**3. Transaction Log Backup:**
 
 - A Transaction Log Backup captures transaction log records since the previous transaction log backup. It helps restore the database to a specific point in time, provided the required log backup chain is available.
 
 - We schedule backups according to database criticality. We also monitor backup jobs, investigate failures and periodically validate the restoration process to ensure recoverability.
 
-| Backup Type            | Example Schedule    |
+| **Backup Type**            | **Example Schedule**    |
 | ---------------------- | ------------------- |
 | Full Backup            | Weekly              |
 | Differential Backup    | Daily               |
