@@ -798,8 +798,8 @@ GO
 
 1. **One-time:** Executes the job only once at a specified date and time.
 2. **Recurring:** Executes the job repeatedly based on the configured frequency.
-3. Start whenever SQL Server Agent starts: Executes the job when the SQL Server Agent service starts.
-4. Start whenever the CPUs become idle: Executes the job when the CPU reaches the configured idle condition.
+3. **Start whenever SQL Server Agent starts:** Executes the job when the SQL Server Agent service starts.
+4. **Start whenever the CPUs become idle:** Executes the job when the CPU reaches the configured idle condition.
 
 **Example:**
 
@@ -820,7 +820,7 @@ GO
 - It helps identify job failures and investigate issues related to automated database maintenance activities.
 
 > What information can you check
->
+
 - Job Name.
 - Last Run Date and Time.
 - Last Run Outcome.
@@ -836,9 +836,10 @@ In **SSMS:**
 3. Right-click SQL Server Agent.
 4. Select Job Activity Monitor.
 5. Review the job execution status.
-If the interviewer asks: What will you do if a SQL Agent Job fails?
 
->I follow these troubleshooting steps:
+>If the interviewer asks: What will you do if a SQL Agent Job fails?
+
+**I follow these troubleshooting steps:**
 
 1. Open SQL Server Agent Job Activity Monitor.
 2. Identify the failed job.
@@ -1034,3 +1035,5 @@ If the interviewer asks: What will you do if a SQL Agent Job fails?
 >Interview Point:
 
 - TempDB is recreated every time SQL Server starts, and all temporary objects and data stored in it are lost when the SQL Server service restarts.
+
+---
