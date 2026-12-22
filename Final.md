@@ -38,9 +38,8 @@
   - [**4. TempDB Database**](#4-TempDB-Database)
 - [High Availability](#High-Availability)
 - [Disaster Recovery](#Disaster-Recovery)
-- [Recovery Point Objective](#Recovery-Point-Objective)
 - [Recovery Time Objective](#Recovery-Time-Objective)
-
+- [Recovery Point Objective](#Recovery-Point-Objective)
 
 
 
@@ -1146,3 +1145,243 @@ Real-time example:
 | Focuses on downtime                 | Focuses on data loss              |
 | Defines how quickly we must recover | Defines how much data we can lose |
 | Measured in time                    | Measured in time                  |
+
+---
+
+# Log Shipping
+
+## What is Log Shipping in SQL Server?
+
+
+- Log Shipping is a Disaster Recovery technology in SQL Server that automatically backs up transaction log files from the primary database, copies them to a secondary server, and restores them on the secondary database.
+
+- It works based on transaction log backups.
+
+> Log Shipping involves three main operations:
+
+**1. Backup Operation**
+- SQL Server Agent takes transaction log backups on the primary server.
+- Backup files are stored in a shared network location or backup location.
+
+**2. Copy Operation**
+- The copy job copies transaction log backup files from the primary server to the secondary server.
+- It maintains the transaction log backup sequence.
+
+**3. Restore Operation**
+- The restore job restores transaction log backups on the secondary database.
+- The secondary database is maintained in either NORECOVERY or STANDBY mode.
+Real-time example:
+
+> Suppose we have:
+
+- Primary Server: SQLPROD01
+- Secondary Server: SQLDR01
+
+- If we configure Log Shipping, transaction log backups are taken on SQLPROD01, copied to SQLDR01, and restored on the secondary database.
+
+- If the primary server fails, we can manually bring the secondary database online.
+
+Components of Log Shipping
+
+**1. Primary Database:** The production database from which transaction log backups are taken.
+
+**2. Secondary Database:** The database that receives and restores transaction log backups.
+
+**3. Monitor Server:** An optional server used to monitor backup, copy, and restore operations.
+**4. Backup Job:** Takes transaction log backups on the primary server.
+
+**5. Copy Job:** Copies backup files to the secondary server.
+
+**6. Restore Job:** Restores transaction log backups on the secondary server.
+
+**7. SQL Server Agent:** Executes and schedules Log Shipping jobs.
+
+**8. Shared Network Location:** Stores and transfers backup files between servers.
+
+### **How do you configure Log Shipping**
+
+- First, I make sure the primary database is using the FULL or BULK_LOGGED recovery model and take an initial full backup:
+
+1. Restore the full backup on the secondary server using NORECOVERY or STANDBY.
+2. Open the primary database properties in SSMS.
+3. Navigate to Transaction Log Shipping.
+4. Enable Log Shipping.
+5. Configure transaction log backup settings.
+6. Configure the secondary server and restore settings.
+7. Configure the monitor server if required.
+8. Configure backup, copy, and restore job schedules.
+9. Verify that all SQL Server Agent jobs are running successfully.
+
+### **How do you troubleshoot Log Shipping**
+
+1. Check SQL Server Agent service status.
+2. Check backup job status on the primary server.
+3. Check copy job status on the secondary server.
+4. Check restore job status.
+5. Verify network share permissions.
+6. Verify available disk space.
+7. Check SQL Server error logs and Log Shipping monitor history.
+8. Check backup and restore latency.
+
+---
+
+# Secondary Database Modes
+
+## What are the secondary database modes in Log Shipping?
+
+- In Log Shipping, the secondary database supports two operating modes.
+
+### **1. NORECOVERY Mode**
+
+- In this mode, the secondary database remains in a restoring state.
+
+- Users cannot access the database because SQL Server keeps it ready to receive additional transaction log backups.
+
+- Whenever new transaction log backups arrive, we can restore them without bringing the database online.
+
+**Example:**
+
+- If we want to continuously apply transaction log backups and use the secondary database only for DR, we use NORECOVERY mode.
+
+### **2. STANDBY Mode**
+
+- In this mode, the secondary database remains in read-only mode between restore operations.
+
+- Users can access the database for reporting purposes, but during the restore operation, active connections may be disconnected.
+
+**Example:**
+
+- If the business wants to use the secondary database for reporting while maintaining DR synchronization, we can use STANDBY mode.
+
+---
+
+# Database Mirroring
+
+## What is Database Mirroring in SQL Server?
+
+- Database Mirroring is a High Availability and Disaster Recovery technology in SQL Server that maintains a copy of a database on another SQL Server instance.
+
+- It works by transferring transaction log records from the principal server to the mirror server.
+
+- Database Mirroring operates at the individual database level.
+
+> It has three main components:
+
+**1. Principal Server:** The primary server that handles read and write operations.
+
+**2. Mirror Server:** Maintains a copy of the principal database by receiving and applying transaction log records.
+
+**3. Witness Server:** An optional server used in high-safety mode to support automatic failover.
+
+**Real-time example:**
+
+- Suppose SQLPROD01 is the principal server and SQLDR01 is the mirror server.
+
+- If the principal server fails and a witness is configured with high-safety mode, automatic failover can occur.
+Database Mirroring Operating Modes
+There are three operating modes.
+
+**1. High Safety Mode with Automatic Failover**
+
+- Uses synchronous data transfer.
+- Requires a witness server for automatic failover.
+- Transactions are committed on the principal after the mirror acknowledges the log record.
+- Provides automatic failover when the required conditions are met.
+
+**2. High Safety Mode without Automatic Failover**
+- Uses synchronous data transfer.
+- Does not require a witness server.
+- Failover is performed manually.
+- Provides high data protection.
+
+**3. High Performance Mode**
+- Uses asynchronous data transfer.
+- Does not require a witness server.
+- Transactions do not wait for the mirror to acknowledge log records.
+- Manual failover may result in data loss.
+
+---
+
+# Always On Availability Groups
+
+## What is Always On Availability Groups in SQL Server?
+
+- Always On Availability Groups is a High Availability and Disaster Recovery technology in SQL Server that protects a group of user databases by maintaining multiple replicas across different SQL Server instances.
+
+- It provides database-level protection and supports automatic or manual failover depending on the configuration.
+
+- Unlike Database Mirroring, Availability Groups can protect multiple databases within an availability group.
+
+**Real-time example:**
+
+> Suppose we have three SQL Server instances:
+
+- SQLPROD01 – Primary Replica
+- SQLDR01 – Secondary Replica
+- SQLDR02 – Secondary Replica
+
+- The primary replica handles read and write operations, while secondary replicas maintain copies of the availability databases.
+
+- If the primary replica fails, an eligible secondary replica can become the new primary through automatic or manual failover.
+
+>Components of Always On Availability Groups
+
+**1. Availability Group:**
+A logical container that groups multiple user databases for HA/DR protection.
+
+**2. Primary Replica:**
+The primary replica handles read and write operations and sends transaction log records to secondary replicas.
+
+**3. Secondary Replica:**
+Maintains copies of availability databases by receiving and applying transaction log records.
+
+- Secondary replicas can also support read-only workloads and backups, depending on configuration.
+
+**4. Availability Database:**
+A user database that is part of an Availability Group.
+
+**5. Availability Group Listener:**
+A virtual network name that allows applications to connect to the current primary replica without knowing the physical server name.
+
+**6. Windows Server Failover Clustering (WSFC):**
+Provides cluster infrastructure and health monitoring for automatic failover in supported configurations.
+
+**7. Database Mirroring Endpoint:**
+An endpoint used for communication between availability replicas.
+
+**8. SQL Server Agent:**
+Used for scheduled jobs, monitoring, backups and other administrative tasks. It is not itself an Availability Group component.
+
+### **How do you configure Always On Availability Groups**
+
+- First, I verify that the SQL Server edition, Windows Server configuration and infrastructure meet the Availability Group requirements.
+
+Then:
+
+1. Configure Windows Server Failover Clustering.
+2. Install SQL Server on all participating nodes.
+3. Enable the Always On Availability Groups feature through SQL Server Configuration Manager.
+4. Restart SQL Server services.
+5. Configure database mirroring endpoints.
+6. Ensure the databases are using the FULL recovery model.
+7. Take full and transaction log backups.
+8. Restore the databases on secondary replicas using NORECOVERY.
+9. Create the Availability Group.
+10. Add secondary replicas.
+11. Configure synchronization and failover settings.
+12. Configure the Availability Group Listener.
+13. Verify synchronization and perform failover testing.
+
+### **How do you monitor Always On Availability Groups**
+
+- Check Availability Group dashboard in SSMS.
+- Monitor synchronization health.
+- Check primary and secondary replica status.
+- Monitor data synchronization state.
+- Check SQL Server error logs.
+- Monitor WSFC health.
+- Verify listener connectivity.
+- Check failover events.
+
+---
+
