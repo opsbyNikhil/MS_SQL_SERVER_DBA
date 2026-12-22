@@ -36,6 +36,10 @@
   - [**2. Model Database**](#2-Model-Database)
   - [**3. MSDB Database**](#3-MSDB-Database)
   - [**4. TempDB Database**](#4-TempDB-Database)
+- [High Availability](#High-Availability)
+- [Disaster Recovery](#Disaster-Recovery)
+- [Recovery Point Objective](#Recovery-Point-Objective)
+- [Recovery Time Objective](#Recovery-Time-Objective)
 
 
 
@@ -1037,3 +1041,108 @@ In **SSMS:**
 - TempDB is recreated every time SQL Server starts, and all temporary objects and data stored in it are lost when the SQL Server service restarts.
 
 ---
+
+# High Availability
+
+## What is High Availability in SQL Server?
+
+- High Availability is a mechanism used to minimize database downtime and ensure that SQL Server databases remain accessible to users and applications with minimal interruption.
+
+> In SQL Server, we implement High Availability using different technologies:
+
+1. Failover Cluster Instance (FCI)
+2. Always On Availability Groups (AG)
+3. Database Mirroring
+4. Log Shipping
+
+> Real-time example:
+
+- Suppose we have a production SQL Server running on Server A. If Server A experiences hardware failure, we need to make the database available with minimal downtime.
+
+- Depending on the HA technology configured, SQL Server can automatically or manually fail over to another server.
+
+> My responsibility as a DBA:
+- Monitor the health of the primary and secondary servers.
+- Monitor synchronization and replication status.
+- Perform failover testing.
+- Ensure databases are accessible after failover.
+- Monitor SQL Server services and cluster health.
+
+---
+
+# Disaster Recovery
+
+## What is Disaster Recovery in SQL Server?
+
+- Disaster Recovery is a process of recovering SQL Server databases and infrastructure after a major disaster, such as server failure, data center failure, hardware failure, or data corruption.
+
+- The main objective of DR is to restore business operations with minimum data loss and downtime.
+
+> In SQL Server, we implement Disaster Recovery using:
+
+1. Log Shipping
+2. Always On Availability Groups
+3. Database Backups and Restore
+4. Database Mirroring
+Real-time example:
+
+- Suppose our production database is running in Hyderabad, and due to a data center failure, the entire production environment becomes unavailable.
+
+- In this situation, we use our DR server located at another geographical location and restore or fail over the databases to resume business operations.
+
+> My responsibility as a DBA:
+
+- Monitor DR synchronization.
+- Verify backup availability.
+- Perform DR drills.
+- Validate database consistency.
+- Ensure applications can connect to the DR server after recovery.
+
+---
+
+# Recovery Time Objective
+
+## What is RTO?
+
+- RTO stands for Recovery Time Objective. It defines the maximum acceptable time within which a database or application must be restored after a failure.
+
+- In simple terms, RTO tells us how much downtime the business can tolerate.
+
+**Example:**
+
+- Suppose the business defines an RTO of 30 minutes.
+
+- If a production database goes down, we must restore database availability within 30 minutes.
+
+**Remember:**
+- RTO = Maximum acceptable downtime.
+- Lower RTO means faster recovery is required.
+
+---
+
+# Recovery Point Objective
+
+## What is RPO?
+
+- RPO stands for Recovery Point Objective. It defines the maximum amount of data loss that a business can tolerate, measured in time.
+
+- In simple terms, RPO tells us how much data the business can afford to lose.
+
+**Example:**
+
+- Suppose the business defines an RPO of 15 minutes.
+
+- It means we should be able to recover the database with no more than 15 minutes of data loss.
+
+- We can achieve the required RPO through frequent transaction log backups or suitable HA/DR technologies.
+
+**Remember:**
+- RPO = Maximum acceptable data loss.
+- Lower RPO means less data loss is acceptable.
+
+| RTO                                 | RPO                               |
+| ----------------------------------- | --------------------------------- |
+| Recovery Time Objective             | Recovery Point Objective          |
+| Focuses on downtime                 | Focuses on data loss              |
+| Defines how quickly we must recover | Defines how much data we can lose |
+| Measured in time                    | Measured in time                  |
