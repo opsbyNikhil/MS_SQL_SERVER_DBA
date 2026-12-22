@@ -107,6 +107,25 @@
   - [What is Always On Availability Groups in SQL Server?](#what-is-always-on-availability-groups-in-sql-server)
     - [**How do you configure Always On Availability Groups**](#how-do-you-configure-always-on-availability-groups)
     - [**How do you monitor Always On Availability Groups**](#how-do-you-monitor-always-on-availability-groups)
+- [Availability Group Synchronization Modes](#availability-group-synchronization-modes)
+  - [What are the synchronization modes in Always On Availability Groups?](#what-are-the-synchronization-modes-in-always-on-availability-groups)
+- [Failover Cluster Instance (FCI)](#failover-cluster-instance-fci)
+  - [What is Failover Cluster Instance in SQL Server?](#what-is-failover-cluster-instance-in-sql-server)
+- [Deadlocks](#deadlocks)
+  - [What is a Deadlock in SQL Server?](#what-is-a-deadlock-in-sql-server)
+    - [**How do you troubleshoot deadlocks**](#how-do-you-troubleshoot-deadlocks)
+- [Blocking](#blocking)
+  - [What is Blocking in SQL Server?](#what-is-blocking-in-sql-server)
+  - [**How do you troubleshoot blocking**](#how-do-you-troubleshoot-blocking)
+- [Data Migrations](#data-migrations)
+  - [What is Data Migration in SQL Server?](#what-is-data-migration-in-sql-server)
+  - [**How do you perform Data Migration**](#how-do-you-perform-data-migration)
+- [Server Patching](#server-patching)
+  - [What is Server Patching in SQL Server?](#what-is-server-patching-in-sql-server)
+- [Network Backup](#network-backup)
+  - [What is Network Backup in SQL Server?](#what-is-network-backup-in-sql-server)
+    - [**How do you perform Network Backup**](#how-do-you-perform-network-backup)
+    - [**How do you troubleshoot Network Backup failures**](#how-do-you-troubleshoot-network-backup-failures)
 
 
 
@@ -1452,3 +1471,392 @@ Then:
 
 ---
 
+# Availability Group Synchronization Modes
+
+## What are the synchronization modes in Always On Availability Groups?
+
+> Always On Availability Groups support two main data availability modes.
+
+**1. Synchronous Commit Mode**
+
+- In this mode, the primary replica sends transaction log records to the secondary replica and waits for acknowledgment that the log records have been hardened to the secondary transaction log before committing the transaction on the primary.
+
+- It provides better data protection and supports automatic failover when the required conditions are satisfied.
+
+**Example:**
+
+- If the primary server is in Hyderabad and the secondary server is in the same data center or a low-latency network location, we can use synchronous commit mode.
+
+**2. Asynchronous Commit Mode**
+
+- In this mode, the primary replica does not wait for acknowledgment from the secondary replica before committing transactions.
+
+- It provides better performance over long-distance networks but may result in data loss during forced failover.
+
+**Example:**
+
+- If the primary server is in Hyderabad and the DR server is in another geographical location, we generally use asynchronous commit mode.
+
+| Synchronous Commit                                       | Asynchronous Commit                          |
+| -------------------------------------------------------- | -------------------------------------------- |
+| Waits for secondary log hardening acknowledgment         | Does not wait for secondary acknowledgment   |
+| Better data protection                                   | Possible data loss during forced failover    |
+| Supports automatic failover with eligible configurations | Supports manual or forced failover           |
+| Suitable for low-latency networks                        | Suitable for geographically distant DR sites |
+| Can increase transaction latency                         | Lower impact on primary transaction latency  |
+
+---
+
+# Failover Cluster Instance (FCI)
+
+## What is Failover Cluster Instance in SQL Server?
+
+- Failover Cluster Instance is a High Availability technology in SQL Server that provides instance-level protection using Windows Server Failover Clustering.
+
+- It allows multiple Windows servers, called nodes, to share a SQL Server instance configuration.
+
+- At any point, the SQL Server instance runs on only one active node. If the active node fails, the SQL Server instance can automatically move to another available node.
+
+**Real-time example:**
+
+> Suppose we have:
+- Node 1 – Active Node
+- Node 2 – Passive Node
+
+*SQL Server is running on Node 1.*
+
+- If Node 1 experiences hardware failure, WSFC detects the failure and moves the SQL Server instance to Node 2.
+
+- Applications reconnect to the same SQL Server virtual network name.
+Components of FCI
+
+**1. Active Node**
+
+- The node currently running the SQL Server instance.
+
+**2. Passive Node**
+
+- The node available to take over the SQL Server instance during failover.
+
+**3. Windows Server Failover Clustering (WSFC)**
+
+- Manages cluster nodes, resources, health monitoring and failover.
+
+**4. Shared Storage**
+
+- Storage accessible by the cluster nodes, containing SQL Server database and log files.
+
+**5. Cluster Network Name**
+
+- Provides a virtual network identity for the SQL Server instance.
+
+**6. Cluster IP Address**
+
+Provides the virtual IP address associated with the SQL Server instance.
+
+**7. SQL Server Cluster Resources**
+
+Includes SQL Server services, SQL Server Agent and associated cluster resources.
+
+>How do you monitor FCI?
+
+1. Check Failover Cluster Manager.
+2. Verify cluster node status.
+3. Check SQL Server service status.
+4. Verify shared storage availability.
+5. Check cluster resource status.
+6. Check Windows Event Viewer.
+7. Monitor SQL Server error logs.
+8. Perform planned failover testing.
+
+---
+
+# Deadlocks
+
+## What is a Deadlock in SQL Server?
+
+- A deadlock occurs when two or more sessions block each other by holding locks on resources that the other sessions need.
+
+- As a result, none of the sessions can proceed.
+
+- SQL Server automatically detects deadlocks and selects one transaction as the deadlock victim. It terminates that transaction and rolls it back, allowing the other transaction to continue.
+
+The victim session receives error 1205.
+
+**Real-time example:**
+
+> Suppose:
+- Session A locks Table A and requests Table B.
+- Session B locks Table B and requests Table A.
+
+Now both sessions are waiting for resources held by each other.
+
+- This creates a deadlock. Types of Deadlocks In SQL Server interviews, you can explain these common deadlock categories:
+
+**1. Resource Deadlock**
+
+- Occurs when two or more sessions compete for resources such as rows, pages, keys or tables in conflicting lock sequences.
+
+**2. Worker Thread Deadlock**
+
+- Occurs when sessions require worker threads to continue processing, but available worker threads are exhausted or occupied in a way that prevents progress.
+
+**3. Memory Deadlock**
+
+Occurs when queries require memory resources to execute, but memory grant dependencies prevent them from progressing.
+
+**4. Parallelism Deadlock**
+
+Can occur during parallel query execution when worker threads involved in parallel operations wait on each other.
+
+**5. Exchange Deadlock**
+
+A type of parallelism deadlock involving exchange operators used to distribute rows between parallel workers.
+
+### **How do you troubleshoot deadlocks**
+
+- When a deadlock occurs, I investigate the deadlock graph to identify the participating sessions, queries, resources and locks.
+
+My troubleshooting approach:
+1. Check SQL Server error logs.
+2. Check Extended Events, especially the system_health session.
+3. Capture and analyze the deadlock graph.
+4. Identify the deadlock victim and participating queries.
+5. Identify the resources and lock types involved.
+6. Analyze execution plans.
+7. Check indexes and query performance.
+8. Review transaction scope and transaction isolation levels.
+9. Work with developers to optimize queries and maintain consistent object access order.
+10. Retest the application to verify that the deadlock is resolved.
+
+---
+
+# Blocking
+
+## What is Blocking in SQL Server?
+
+- Blocking occurs when one session holds a lock on a database resource, and another session requests an incompatible lock on the same resource.
+
+- The second session must wait until the first session releases the lock.
+
+- Unlike a deadlock, blocking is not necessarily an issue because it is a normal part of SQL Server concurrency control.
+
+- However, long-running blocking can affect application performance.
+
+**Real-time example:**
+
+- Suppose Session A starts a transaction and updates an employee record but does not commit the transaction.
+
+- Session B tries to update the same employee record.
+
+- Session B must wait until Session A commits or rolls back its transaction.
+
+> Types of Blocking
+
+**1. Normal Blocking**
+
+Occurs when one session temporarily holds a lock and another session waits for that lock.
+
+**2. Long-Running Blocking**
+
+Occurs when a transaction holds locks for an extended period, causing other sessions to wait.
+
+**3. Head Blocker**
+
+The session at the beginning of the blocking chain that is causing other sessions to wait.
+
+**4. Blocking Chain**
+
+Occurs when multiple sessions are waiting for resources held by other sessions.
+
+## **How do you troubleshoot blocking**
+
+- When blocking occurs, I first identify the blocking session and the sessions waiting behind it.
+
+My troubleshooting approach:
+
+1. Identify blocking sessions using Activity Monitor or DMVs.
+2. Check the blocking session ID.
+3. Identify the head blocker.
+4. Check the running query and open transaction.
+5. Review the execution plan.
+6. Check indexes and query performance.
+7. Review transaction duration and isolation levels.
+8. Coordinate with developers to optimize queries.
+9. If required, terminate the blocking session after evaluating the business impact and transaction rollback implications.
+
+| Blocking                                                                         | Deadlock                                                        |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| One session waits for another session                                            | Two or more sessions wait on each other                         |
+| Can be normal SQL Server behavior                                                | Represents a circular resource dependency                       |
+| SQL Server does not automatically terminate a session just because it is blocked | SQL Server automatically selects a deadlock victim              |
+| Can continue until the blocking session releases the lock                        | Resolved by terminating and rolling back the victim transaction |
+
+---
+
+# Data Migrations
+
+## What is Data Migration in SQL Server?
+
+- Data Migration is the process of transferring databases, tables or data from one SQL Server environment to another server or database.
+
+- It may be required when upgrading SQL Server versions, changing infrastructure, moving databases to new servers or migrating from on-premises environments to the cloud.
+
+**Real-time example:**
+
+- Suppose our organization is running SQL Server 2016, and the business wants to migrate the production database to SQL Server 2019.
+
+As a DBA, I plan and execute the migration while ensuring data integrity and minimum application downtime.
+
+Different Methods of Data Migration
+
+1. Backup and Restore.
+2. Detach and Attach.
+3. Copy Database Wizard.
+4. Import and Export Wizard.
+5. SQL Server Integration Services (SSIS).
+6. Log Shipping.
+7. Database Migration Assistant (DMA), where applicable.
+
+## **How do you perform Data Migration**
+
+First, I understand the migration requirements, source and target SQL Server versions, database size, downtime window and application dependencies.
+
+My migration approach:
+
+**1. Pre-Migration Activities**
+- Check source and target SQL Server versions.
+- Check database compatibility.
+- Check database size and available disk space.
+- Identify logins, jobs, linked servers and dependencies.
+- Check database consistency using DBCC CHECKDB.
+- Take a full database backup.
+
+**2. Migration Activities**
+- Prepare the target SQL Server.
+- Restore the database on the target server.
+- Migrate logins, SQL Agent jobs and other required objects.
+- Configure permissions and database settings.
+- Perform differential or transaction log restores if required to reduce downtime.
+
+**3. Post-Migration Activities**
+- Verify database status.
+- Check database consistency.
+- Validate row counts and critical application data.
+- Check logins and permissions.
+- Test SQL Agent jobs.
+- Validate application connectivity.
+- Monitor database performance.
+
+---
+
+# Server Patching
+
+## What is Server Patching in SQL Server?
+
+- Server Patching is the process of applying Microsoft security updates, cumulative updates, General Distribution Releases (GDRs), and other approved updates to Windows Server and SQL Server.
+
+- The main objective is to fix security vulnerabilities, bugs and stability issues while keeping the SQL Server environment secure and supported.
+
+> Types of SQL Server Updates
+
+**1. Service Packs:** Historically used to deliver consolidated updates. Microsoft no longer releases traditional service packs for modern SQL Server versions.
+
+**2. Cumulative Updates (CU):** Include previously released fixes and additional improvements.
+
+**3. General Distribution Releases (GDR):** Primarily contain security and critical reliability fixes.
+
+**How do you perform Server Patching**
+
+- Before applying patches, I check the maintenance window, business approval and application dependencies.
+
+My patching approach:
+
+**1. Pre-Patching Activities**
+- Obtain approval through the change management process.
+- Check the current SQL Server version and build number.
+- Review the patch release notes.
+- Check server health and available disk space.
+- Verify recent full and transaction log backups.
+- Check HA/DR configuration.
+- Notify application and infrastructure teams.
+
+**2. Patching Activities**
+- Apply patches to the passive or secondary node first, where the HA architecture and patching procedure permit.
+- Validate the patched node.
+- Perform planned failover if required.
+- Patch the remaining node.
+- Restart services or servers if required.
+
+**3. Post-Patching Activities**
+- Verify SQL Server services.
+- Check the updated SQL Server build number.
+- Check database status.
+- Verify SQL Agent jobs.
+- Validate application connectivity.
+- Check HA/DR synchronization.
+- Monitor SQL Server error logs and Windows Event Viewer.
+
+---
+
+# Network Backup
+
+## What is Network Backup in SQL Server?
+
+
+- Network Backup is the process of taking SQL Server database backups directly to a shared network location instead of storing them on the local SQL Server drive.
+
+- It allows DBAs to store backup files on centralized storage, making them easier to manage and access for recovery purposes.
+
+**Real-time example:**
+
+- Suppose our SQL Server is running on Server A, and we have a shared backup location on Server B.
+
+- We can configure SQL Server to take database backups directly to that shared network folder.
+
+### **How do you perform Network Backup**
+
+**Step 1: Create a Shared Folder**
+
+> For example:
+
+- \\BackupServer\SQLBackups
+
+**Step 2: Provide Permissions**
+
+- Grant the SQL Server Database Engine service account the required share and NTFS permissions to write to the network folder.
+
+**Step 3: Take Database Backup**
+
+```sql
+BACKUP DATABASE EmployeeDB
+TO DISK = '\\BackupServer\SQLBackups\EmployeeDB.bak'
+WITH INIT, COMPRESSION, STATS = 10;
+```
+
+**Step 4: Verify Backup**
+```sql
+RESTORE VERIFY ONLY
+FROM DISK = '\\BackupServer\SQLBackups\EmployeeDB.bak';
+```
+
+**Step 5: Monitor Backup**
+
+- Verify the backup job status.
+- Check network connectivity.
+- Check available storage.
+- Verify backup file creation.
+- Monitor SQL Server Agent job history.
+
+### **How do you troubleshoot Network Backup failures**
+
+1. Check network connectivity between SQL Server and the backup server.
+2. Verify the shared folder path.
+3. Check SQL Server service account permissions.
+4. Verify share and NTFS permissions.
+5. Check available disk space.
+6. Check Windows Event Viewer.
+7. Check SQL Server error logs.
+8. Verify that the network share is accessible.
+
+---
