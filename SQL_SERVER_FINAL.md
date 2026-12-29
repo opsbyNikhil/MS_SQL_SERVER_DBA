@@ -1,0 +1,1998 @@
+# SQL Server Interview Questions and Answers
+
+## Index
+
+- [SQL Server Interview Questions and Answers](#sql-server-interview-questions-and-answers)
+  - [Index](#index)
+  - [1. SQL COMMANDS](#1-sql-commands)
+    - [1. What is DDL (Data Definition Language)?](#1-what-is-ddl-data-definition-language)
+    - [2. What is DML (Data Manipulation Language)?](#2-what-is-dml-data-manipulation-language)
+    - [3. What is DQL (Data Query Language)?](#3-what-is-dql-data-query-language)
+    - [4. What is DCL (Data Control Language)?](#4-what-is-dcl-data-control-language)
+    - [5. What is TCL (Transaction Control Language)?](#5-what-is-tcl-transaction-control-language)
+  - [2. SQL CONSTRAINTS](#2-sql-constraints)
+    - [6. What is a Primary Key?](#6-what-is-a-primary-key)
+    - [7. What is a Foreign Key?](#7-what-is-a-foreign-key)
+    - [8. What is a Unique Key?](#8-what-is-a-unique-key)
+    - [9. What is a Default Constraint?](#9-what-is-a-default-constraint)
+    - [10. What is a Composite Key?](#10-what-is-a-composite-key)
+  - [3. SQL CLAUSES](#3-sql-clauses)
+    - [11. What is WHERE?](#11-what-is-where)
+    - [12. What is ORDER BY?](#12-what-is-order-by)
+    - [13. What is GROUP BY?](#13-what-is-group-by)
+    - [14. What is HAVING?](#14-what-is-having)
+  - [4. SQL OPERATORS AND CONDITIONS](#4-sql-operators-and-conditions)
+    - [15. What is IN Operator?](#15-what-is-in-operator)
+    - [16. What is AND Operator?](#16-what-is-and-operator)
+    - [17. What is OR Operator?](#17-what-is-or-operator)
+    - [18. What is LIKE Operator?](#18-what-is-like-operator)
+    - [19. What is NULL?](#19-what-is-null)
+    - [20. What is NOT NULL?](#20-what-is-not-null)
+  - [5. UNION AND UNION ALL](#5-union-and-union-all)
+    - [21. What is UNION?](#21-what-is-union)
+    - [22. What is UNION ALL?](#22-what-is-union-all)
+  - [6. SQL JOINS](#6-sql-joins)
+    - [23. What is INNER JOIN?](#23-what-is-inner-join)
+    - [24. What is LEFT OUTER JOIN?](#24-what-is-left-outer-join)
+    - [25. What is RIGHT OUTER JOIN?](#25-what-is-right-outer-join)
+    - [26. What is FULL OUTER JOIN?](#26-what-is-full-outer-join)
+  - [7. SUBQUERY, PROCEDURES, FUNCTIONS, CURSORS AND TRIGGERS](#7-subquery-procedures-functions-cursors-and-triggers)
+    - [27. What is a Subquery?](#27-what-is-a-subquery)
+    - [28. What is a Stored Procedure?](#28-what-is-a-stored-procedure)
+    - [29. What is a Function?](#29-what-is-a-function)
+    - [30. What is a Cursor?](#30-what-is-a-cursor)
+    - [31. What is a Trigger?](#31-what-is-a-trigger)
+  - [8. INDEXES](#8-indexes)
+    - [32. What is a Composite Index?](#32-what-is-a-composite-index)
+    - [33. What is a Unique Index?](#33-what-is-a-unique-index)
+  - [9. NORMALIZATION](#9-normalization)
+    - [34. What is Normalization?](#34-what-is-normalization)
+      - [1NF – First Normal Form](#1nf--first-normal-form)
+      - [2NF – Second Normal Form](#2nf--second-normal-form)
+      - [3NF – Third Normal Form](#3nf--third-normal-form)
+      - [BCNF – Boyce-Codd Normal Form](#bcnf--boyce-codd-normal-form)
+  - [10. ACID PROPERTIES](#10-acid-properties)
+    - [35. What are ACID Properties?](#35-what-are-acid-properties)
+      - [1. Atomicity](#1-atomicity)
+      - [2. Consistency](#2-consistency)
+      - [3. Isolation](#3-isolation)
+      - [4. Durability](#4-durability)
+  - [11. TRANSACTION ISOLATION LEVELS](#11-transaction-isolation-levels)
+    - [36. What are Transaction Isolation Levels?](#36-what-are-transaction-isolation-levels)
+      - [1. READ UNCOMMITTED](#1-read-uncommitted)
+      - [2. READ COMMITTED](#2-read-committed)
+      - [3. REPEATABLE READ](#3-repeatable-read)
+      - [4. SERIALIZABLE](#4-serializable)
+      - [5. SNAPSHOT](#5-snapshot)
+  - [12. DIRTY READ, PHANTOM READ AND NON-REPEATABLE READ](#12-dirty-read-phantom-read-and-non-repeatable-read)
+    - [37. What is a Dirty Read?](#37-what-is-a-dirty-read)
+    - [38. What is a Non-Repeatable Read?](#38-what-is-a-non-repeatable-read)
+    - [39. What is a Phantom Read?](#39-what-is-a-phantom-read)
+  - [13. OPTIMISTIC AND PESSIMISTIC LOCKING](#13-optimistic-and-pessimistic-locking)
+    - [40. What is Optimistic Locking?](#40-what-is-optimistic-locking)
+    - [41. What is Pessimistic Locking?](#41-what-is-pessimistic-locking)
+  - [14. INDEX SEEK, INDEX SCAN AND PARTIALLY READ](#14-index-seek-index-scan-and-partially-read)
+    - [42. What is Index Seek?](#42-what-is-index-seek)
+    - [43. What is Index Scan?](#43-what-is-index-scan)
+    - [44. What is a Partially Read Operation?](#44-what-is-a-partially-read-operation)
+  - [15. DATABASE PARTITIONING](#15-database-partitioning)
+    - [45. What is Database Partitioning?](#45-what-is-database-partitioning)
+  - [15. DATABASE PARTITIONING](#15-database-partitioning-1)
+    - [45. What is Database Partitioning?](#45-what-is-database-partitioning-1)
+  - [16. DATA MASKING IN SQL SERVER](#16-data-masking-in-sql-server)
+    - [46. What is Data Masking?](#46-what-is-data-masking)
+    - [47. What are the types of Data Masking?](#47-what-are-the-types-of-data-masking)
+      - [1. Static Data Masking](#1-static-data-masking)
+      - [2. Dynamic Data Masking](#2-dynamic-data-masking)
+    - [48. How do you implement Dynamic Data Masking in SQL Server?](#48-how-do-you-implement-dynamic-data-masking-in-sql-server)
+    - [49. What are the Dynamic Data Masking functions?](#49-what-are-the-dynamic-data-masking-functions)
+  - [17. SQL INJECTION AND HOW TO PREVENT IT](#17-sql-injection-and-how-to-prevent-it)
+    - [50. What is SQL Injection?](#50-what-is-sql-injection)
+    - [51. How do you prevent or reduce SQL Injection?](#51-how-do-you-prevent-or-reduce-sql-injection)
+      - [1. Use Parameterized Queries](#1-use-parameterized-queries)
+      - [2. Implement Least Privilege](#2-implement-least-privilege)
+      - [3. Validate User Input](#3-validate-user-input)
+      - [4. Avoid Unsafe Dynamic SQL](#4-avoid-unsafe-dynamic-sql)
+      - [5. Apply Security Updates](#5-apply-security-updates)
+  - [18. TOO MANY CONNECTIONS IN SQL SERVER – HOW TO TROUBLESHOOT](#18-too-many-connections-in-sql-server--how-to-troubleshoot)
+    - [52. What is a Too Many Connections issue?](#52-what-is-a-too-many-connections-issue)
+    - [53. How do you troubleshoot too many connections?](#53-how-do-you-troubleshoot-too-many-connections)
+    - [54. How do you check active connections?](#54-how-do-you-check-active-connections)
+    - [55. How do you check active sessions?](#55-how-do-you-check-active-sessions)
+  - [19. ENCRYPTION, ENCRYPTION AT REST AND ENCRYPTION IN TRANSIT](#19-encryption-encryption-at-rest-and-encryption-in-transit)
+    - [56. What is Encryption?](#56-what-is-encryption)
+    - [57. What is Encryption at Rest?](#57-what-is-encryption-at-rest)
+    - [58. What is Encryption in Transit?](#58-what-is-encryption-in-transit)
+    - [59. Difference between Encryption at Rest and Encryption in Transit](#59-difference-between-encryption-at-rest-and-encryption-in-transit)
+  - [20. DIFFERENCE BETWEEN SSL AND TLS](#20-difference-between-ssl-and-tls)
+    - [60. What is SSL?](#60-what-is-ssl)
+    - [61. What is TLS?](#61-what-is-tls)
+    - [62. Difference between SSL and TLS](#62-difference-between-ssl-and-tls)
+  - [21. FAILOVER VS SWITCHOVER IN SQL SERVER](#21-failover-vs-switchover-in-sql-server)
+    - [63. What is Failover?](#63-what-is-failover)
+    - [64. What is Switchover?](#64-what-is-switchover)
+    - [65. Difference between Failover and Switchover](#65-difference-between-failover-and-switchover)
+
+---
+
+## 1. SQL COMMANDS
+
+### 1. What is DDL (Data Definition Language)?
+
+**Interview Answer:**
+
+DDL stands for Data Definition Language. It is used to define and modify the database structure, such as creating tables, altering tables, and dropping database objects.
+
+**DDL Commands:**
+
+| Command  | Purpose                          |
+| -------- | -------------------------------- |
+| CREATE   | Creates database objects         |
+| ALTER    | Modifies existing objects        |
+| DROP     | Deletes database objects         |
+| TRUNCATE | Removes all records from a table |
+
+**Example:**
+
+```sql
+-- Create table
+CREATE TABLE Employee
+(
+    ID INT,
+    Name VARCHAR(50),
+    Salary DECIMAL(10,2)
+);
+
+-- Add a column
+ALTER TABLE Employee
+ADD Department VARCHAR(50);
+
+-- Remove all records
+TRUNCATE TABLE Employee;
+
+-- Delete table
+DROP TABLE Employee;
+```
+
+Remember: DDL deals with database structure.
+
+### 2. What is DML (Data Manipulation Language)?
+
+**Interview Answer:**
+
+DML stands for Data Manipulation Language. It is used to insert, update, and delete records inside database tables.
+
+**DML Commands:**
+
+| Command | Purpose                   |
+| ------- | ------------------------- |
+| INSERT  | Inserts new records       |
+| UPDATE  | Modifies existing records |
+| DELETE  | Deletes records           |
+
+**Example:**
+
+```sql
+INSERT INTO Employee
+VALUES (1, 'Nikhil', 30000, 'IT');
+
+UPDATE Employee
+SET Salary = 40000
+WHERE ID = 1;
+
+DELETE FROM Employee
+WHERE ID = 1;
+```
+
+Remember: DML deals with table records.
+
+### 3. What is DQL (Data Query Language)?
+
+**Interview Answer:**
+
+DQL stands for Data Query Language. It is used to retrieve data from database tables using the SELECT statement.
+
+**Example:**
+
+```sql
+SELECT * FROM Employee;
+
+SELECT Name, Salary
+FROM Employee
+WHERE Salary > 30000;
+```
+
+Remember: DQL is used to fetch data.
+
+### 4. What is DCL (Data Control Language)?
+
+**Interview Answer:**
+
+DCL stands for Data Control Language. It is used to manage database permissions and control user access to database objects.
+
+**Commands:**
+
+- GRANT – Gives permissions.
+- REVOKE – Removes permissions.
+- DENY – Explicitly denies permissions.
+
+**Example:**
+
+```sql
+GRANT SELECT ON Employee TO User1;
+
+REVOKE SELECT ON Employee FROM User1;
+
+DENY DELETE ON Employee TO User1;
+```
+
+Remember: DCL deals with database security and permissions.
+
+### 5. What is TCL (Transaction Control Language)?
+
+**Interview Answer:**
+
+TCL stands for Transaction Control Language. It is used to manage transactions and maintain data consistency.
+
+**Commands:**
+
+| Command           | Purpose                      |
+| ----------------- | ---------------------------- |
+| BEGIN TRANSACTION | Starts a transaction         |
+| COMMIT            | Saves changes permanently    |
+| ROLLBACK          | Reverses uncommitted changes |
+| SAVE TRANSACTION  | Creates a savepoint          |
+
+**Example:**
+
+```sql
+BEGIN TRANSACTION;
+
+UPDATE Employee
+SET Salary = 50000
+WHERE ID = 1;
+
+COMMIT;
+```
+
+**If something goes wrong:**
+
+```sql
+BEGIN TRANSACTION;
+
+UPDATE Employee
+SET Salary = 50000
+WHERE ID = 1;
+
+ROLLBACK;
+```
+
+Remember: TCL controls transactions.
+
+## 2. SQL CONSTRAINTS
+
+### 6. What is a Primary Key?
+
+**Interview Answer:**
+
+A Primary Key is a constraint used to uniquely identify each record in a table. It does not allow duplicate or NULL values.
+
+**Example:**
+
+```sql
+CREATE TABLE Employee
+(
+    ID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Salary INT
+);
+```
+
+Here, ID uniquely identifies every employee.
+
+**Important points:**
+
+- Does not allow duplicate values.
+- Does not allow NULL values.
+- A table can have only one Primary Key constraint.
+- A Primary Key can contain multiple columns (Composite Primary Key).
+
+### 7. What is a Foreign Key?
+
+**Interview Answer:**
+
+A Foreign Key is used to establish a relationship between two tables. It references a Primary Key or a suitable Unique Key in another table and maintains referential integrity.
+
+**Example:**
+
+```sql
+CREATE TABLE Department
+(
+    DeptID INT PRIMARY KEY,
+    DeptName VARCHAR(50)
+);
+
+CREATE TABLE Employee
+(
+    ID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    DeptID INT,
+
+    FOREIGN KEY (DeptID)
+    REFERENCES Department(DeptID)
+);
+```
+
+**Here:**
+
+- Department is the parent table.
+- Employee is the child table.
+- DeptID connects both tables.
+
+Real-time example: If a department does not exist in the Department table, we cannot insert an employee referencing that department.
+
+### 8. What is a Unique Key?
+
+**Interview Answer:**
+
+A Unique Key is a constraint used to ensure that all values in a column or combination of columns are unique. It prevents duplicate values.
+
+**Example:**
+
+```sql
+CREATE TABLE Employee
+(
+    ID INT PRIMARY KEY,
+    Email VARCHAR(100) UNIQUE
+);
+```
+
+Here, two employees cannot have the same email address.
+
+**Primary Key vs Unique Key:**
+
+| Primary Key                       | Unique Key                                                           |
+| --------------------------------- | -------------------------------------------------------------------- |
+| Uniquely identifies records       | Ensures uniqueness                                                   |
+| Does not allow NULL               | SQL Server allows a single NULL in a single-column unique constraint |
+| One PK constraint per table       | Multiple UNIQUE constraints allowed                                  |
+| Creates a unique index by default | Creates a unique index by default                                    |
+
+### 9. What is a Default Constraint?
+
+**Interview Answer:**
+
+A Default Constraint automatically inserts a predefined value into a column when the user does not provide a value for that column during insertion.
+
+**Example:**
+
+```sql
+CREATE TABLE Employee
+(
+    ID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    City VARCHAR(50) DEFAULT 'Hyderabad'
+);
+```
+
+**Insert:**
+
+```sql
+INSERT INTO Employee (ID, Name)
+VALUES (1, 'Nikhil');
+```
+
+**Result:**
+
+| ID  | Name   | City      |
+| --- | ------ | --------- |
+| 1   | Nikhil | Hyderabad |
+
+Remember: Default Constraint automatically provides a value when the column is omitted or DEFAULT is specified.
+
+### 10. What is a Composite Key?
+
+**Interview Answer:**
+
+A Composite Key is a key created using two or more columns to uniquely identify a record when a single column is not sufficient.
+
+**Example:**
+
+```sql
+CREATE TABLE StudentCourse
+(
+    StudentID INT,
+    CourseID INT,
+    Marks INT,
+
+    PRIMARY KEY (StudentID, CourseID)
+);
+```
+
+Here, StudentID and CourseID together uniquely identify each record.
+
+Real-time example: One student can enroll in multiple courses, and one course can have multiple students.
+
+Therefore, we use both columns together.
+
+## 3. SQL CLAUSES
+
+### 11. What is WHERE?
+
+**Interview Answer:**
+
+WHERE is used to filter records based on specified conditions. It filters individual rows before grouping and aggregation.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE Salary > 30000;
+```
+
+This retrieves employees whose salary is greater than 30,000.
+
+### 12. What is ORDER BY?
+
+**Interview Answer:**
+
+ORDER BY is used to sort the retrieved records in ascending or descending order.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee
+ORDER BY Salary ASC;
+```
+
+- ASC – Lowest to highest.
+- DESC – Highest to lowest.
+
+### 13. What is GROUP BY?
+
+**Interview Answer:**
+
+GROUP BY is used to group records having the same values in one or more columns. It is commonly used with aggregate functions like COUNT, SUM, AVG, MIN, and MAX.
+
+**Example:**
+
+```sql
+SELECT Department, COUNT(*) AS TotalEmployees
+FROM Employee
+GROUP BY Department;
+```
+
+This displays the total number of employees in each department.
+
+### 14. What is HAVING?
+
+**Interview Answer:**
+
+HAVING is used to filter grouped records after applying GROUP BY. It is mainly used with aggregate functions.
+
+**Example:**
+
+```sql
+SELECT Department, COUNT(*) AS TotalEmployees
+FROM Employee
+GROUP BY Department
+HAVING COUNT(*) > 5;
+```
+
+This displays departments having more than five employees.
+
+**WHERE vs HAVING:**
+
+| WHERE                                       | HAVING                                 |
+| ------------------------------------------- | -------------------------------------- |
+| Filters individual rows                     | Filters groups                         |
+| Applied before GROUP BY                     | Applied after GROUP BY                 |
+| Generally used without aggregate conditions | Commonly used with aggregate functions |
+
+**Easy way to remember:**
+
+WHERE = Filter rows.
+
+HAVING = Filter groups.
+
+## 4. SQL OPERATORS AND CONDITIONS
+
+### 15. What is IN Operator?
+
+**Interview Answer:**
+
+IN is used to check whether a column value matches any value in a specified list.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE City IN ('Hyderabad', 'Bangalore', 'Chennai');
+```
+
+It retrieves employees from these three cities.
+
+### 16. What is AND Operator?
+
+**Interview Answer:**
+
+AND is used when multiple conditions must be satisfied. All conditions should be TRUE to return a record.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE City = 'Hyderabad'
+AND Salary > 30000;
+```
+
+Both conditions must be satisfied.
+
+### 17. What is OR Operator?
+
+**Interview Answer:**
+
+OR is used when at least one condition must be satisfied.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE City = 'Hyderabad'
+OR City = 'Bangalore';
+```
+
+It retrieves employees from either city.
+
+### 18. What is LIKE Operator?
+
+**Interview Answer:**
+
+LIKE is used to search for a specific pattern in a column. It is commonly used with wildcard characters.
+
+**Wildcards:**
+
+| Wildcard | Meaning                         |
+| -------- | ------------------------------- |
+| %        | Matches zero or more characters |
+| _        | Matches exactly one character   |
+
+**Examples:**
+
+```sql
+-- Names starting with N
+SELECT * FROM Employee
+WHERE Name LIKE 'N%';
+
+-- Names ending with l
+SELECT * FROM Employee
+WHERE Name LIKE '%l';
+
+-- Names containing nik
+SELECT * FROM Employee
+WHERE Name LIKE '%nik%';
+
+-- Names having exactly four characters
+SELECT * FROM Employee
+WHERE Name LIKE '____';
+```
+
+### 19. What is NULL?
+
+**Interview Answer:**
+
+NULL represents a missing, unknown, or unavailable value in a database. It is not equal to zero or an empty string.
+
+**To check NULL values:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE Salary IS NULL;
+```
+
+### 20. What is NOT NULL?
+
+**Interview Answer:**
+
+NOT NULL is a constraint that ensures a column must always contain a value. It does not allow NULL values.
+
+**Example:**
+
+```sql
+CREATE TABLE Employee
+(
+    ID INT,
+    Name VARCHAR(50) NOT NULL
+);
+```
+
+Here, Name cannot contain NULL.
+
+Important: Use IS NULL and IS NOT NULL to check NULL values. Never use = NULL.
+
+## 5. UNION AND UNION ALL
+
+### 21. What is UNION?
+
+**Interview Answer:**
+
+UNION is used to combine the results of two or more SELECT statements into a single result set. It removes duplicate records.
+
+**Example:**
+
+```sql
+SELECT City FROM Employee
+UNION
+SELECT City FROM Customer;
+```
+
+If Hyderabad appears in both tables, UNION returns it only once.
+
+### 22. What is UNION ALL?
+
+**Interview Answer:**
+
+UNION ALL is also used to combine results from multiple SELECT statements, but it does not remove duplicate records.
+
+**Example:**
+
+```sql
+SELECT City FROM Employee
+UNION ALL
+SELECT City FROM Customer;
+```
+
+If Hyderabad appears in both tables, it returns both occurrences.
+
+**UNION vs UNION ALL:**
+
+| UNION                              | UNION ALL                              |
+| ---------------------------------- | -------------------------------------- |
+| Removes duplicates                 | Allows duplicates                      |
+| Performs duplicate elimination     | Does not perform duplicate elimination |
+| Generally requires more processing | Generally faster                       |
+| Returns unique records             | Returns all records                    |
+
+**Important interview point:**
+
+Both UNION and UNION ALL require the same number of columns in each SELECT statement, with compatible data types and corresponding column positions.
+
+## 6. SQL JOINS
+
+### 23. What is INNER JOIN?
+
+**Interview Answer:**
+
+INNER JOIN returns only the matching records from both tables based on the specified join condition.
+
+**Example:**
+
+```sql
+SELECT E.Name, D.DeptName
+FROM Employee E
+INNER JOIN Department D
+ON E.DeptID = D.DeptID;
+```
+
+It returns only employees who have matching department records.
+
+### 24. What is LEFT OUTER JOIN?
+
+**Interview Answer:**
+
+LEFT OUTER JOIN returns all records from the left table and matching records from the right table. If there is no match, it returns NULL for the right table columns.
+
+**Example:**
+
+```sql
+SELECT E.Name, D.DeptName
+FROM Employee E
+LEFT JOIN Department D
+ON E.DeptID = D.DeptID;
+```
+
+It returns all employees, even if they are not assigned to any department.
+
+### 25. What is RIGHT OUTER JOIN?
+
+**Interview Answer:**
+
+RIGHT OUTER JOIN returns all records from the right table and matching records from the left table. If there is no match, it returns NULL for the left table columns.
+
+**Example:**
+
+```sql
+SELECT E.Name, D.DeptName
+FROM Employee E
+RIGHT JOIN Department D
+ON E.DeptID = D.DeptID;
+```
+
+It returns all departments, even if no employees are assigned to them.
+
+### 26. What is FULL OUTER JOIN?
+
+**Interview Answer:**
+
+FULL OUTER JOIN returns all matching and non-matching records from both tables. Wherever there is no match, SQL Server returns NULL values for the missing side.
+
+**Example:**
+
+```sql
+SELECT E.Name, D.DeptName
+FROM Employee E
+FULL OUTER JOIN Department D
+ON E.DeptID = D.DeptID;
+```
+
+**All Joins Comparison:**
+
+| Join            | What it returns              |
+| --------------- | ---------------------------- |
+| INNER JOIN      | Only matching records        |
+| LEFT JOIN       | All left + matching right    |
+| RIGHT JOIN      | All right + matching left    |
+| FULL OUTER JOIN | All records from both tables |
+
+Interview tip: Remember that INNER means matching, LEFT means everything from the left, RIGHT means everything from the right, and FULL means everything from both.
+
+## 7. SUBQUERY, PROCEDURES, FUNCTIONS, CURSORS AND TRIGGERS
+
+### 27. What is a Subquery?
+
+**Interview Answer:**
+
+A Subquery is a query written inside another SQL query. It is used when the result of one query is required by another query.
+
+**Example:**
+
+Find employees earning more than the average salary.
+
+```sql
+SELECT *
+FROM Employee
+WHERE Salary >
+(
+    SELECT AVG(Salary)
+    FROM Employee
+);
+```
+
+Here, the inner query calculates the average salary, and the outer query retrieves employees earning more than that average.
+
+**Types of Subqueries:**
+
+1. Single-row subquery.
+2. Multiple-row subquery.
+3. Correlated subquery.
+4. Nested subquery.
+
+### 28. What is a Stored Procedure?
+
+**Interview Answer:**
+
+A Stored Procedure is a precompiled database object that contains a group of SQL statements. We use it to perform repetitive database operations, such as inserting, updating, deleting, and retrieving records.
+
+**Example:**
+
+```sql
+CREATE PROCEDURE GetEmployees
+AS
+BEGIN
+    SELECT * FROM Employee;
+END;
+```
+
+**Execute:**
+
+```sql
+EXEC GetEmployees;
+```
+
+**Advantages:**
+
+- Code reusability.
+- Better maintainability.
+- Permission management.
+- Supports input and output parameters.
+- Can improve performance through execution plan reuse.
+
+### 29. What is a Function?
+
+**Interview Answer:**
+
+A Function is a database object that accepts parameters, performs an operation, and returns a value or a table.
+
+Functions are mainly used to perform calculations and return results that can be used inside SQL queries.
+
+Example: Scalar Function
+
+```sql
+CREATE FUNCTION CalculateBonus
+(
+    @Salary INT
+)
+RETURNS INT
+AS
+BEGIN
+    RETURN @Salary * 10 / 100;
+END;
+```
+
+**Execute:**
+
+```sql
+SELECT dbo.CalculateBonus(30000);
+```
+
+Result: 3000.
+
+**Types of Functions:**
+
+1. Scalar Function – Returns a single value.
+2. Inline Table-Valued Function – Returns a table using a single SELECT statement.
+3. Multi-Statement Table-Valued Function – Returns a table populated through multiple statements.
+
+**Stored Procedure vs Function:**
+
+| Stored Procedure                             | Function                                                             |
+| -------------------------------------------- | -------------------------------------------------------------------- |
+| Can return result sets and output parameters | Must return a scalar value or table                                  |
+| Can perform INSERT, UPDATE and DELETE        | User-defined functions have restrictions on modifying database state |
+| Can use transactions                         | Cannot manage transactions in the same way as procedures             |
+| Executed using EXEC                          | Can be used in SELECT statements, depending on function type         |
+
+Important interview point: A stored procedure can perform database operations, whereas a function is mainly designed to calculate and return a value or table.
+
+### 30. What is a Cursor?
+
+**Interview Answer:**
+
+A Cursor is a database object used to process query results one row at a time.
+
+Normally, SQL Server works with multiple rows together, but when we need row-by-row processing, we can use a cursor.
+
+**Example:**
+
+```sql
+DECLARE @Name VARCHAR(50);
+
+DECLARE EmpCursor CURSOR FOR
+SELECT Name FROM Employee;
+
+OPEN EmpCursor;
+
+FETCH NEXT FROM EmpCursor INTO @Name;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    PRINT @Name;
+
+    FETCH NEXT FROM EmpCursor INTO @Name;
+END;
+
+CLOSE EmpCursor;
+
+DEALLOCATE EmpCursor;
+```
+
+**Cursor Operations:**
+
+1. DECLARE – Creates cursor.
+2. OPEN – Opens cursor.
+3. FETCH – Retrieves records.
+4. CLOSE – Closes cursor.
+5. DEALLOCATE – Releases cursor resources.
+
+Disadvantage: Cursors can be slower because they process records individually. Whenever possible, set-based queries are preferred.
+
+### 31. What is a Trigger?
+
+**Interview Answer:**
+
+A Trigger is a special type of stored database object that automatically executes when a particular event occurs on a table or database.
+
+For example, when a user inserts, updates, or deletes a record, a trigger can execute automatically.
+
+**Types of Triggers:**
+
+1. DML Trigger.
+2. DDL Trigger.
+3. Logon Trigger.
+
+**DML Trigger Types:**
+
+- AFTER Trigger – Executes after the triggering DML statement completes successfully.
+- INSTEAD OF Trigger – Executes instead of the triggering DML operation.
+
+**Example:**
+
+```sql
+CREATE TRIGGER trg_Employee_Insert
+ON Employee
+AFTER INSERT
+AS
+BEGIN
+    PRINT 'New Employee Inserted';
+END;
+```
+
+Whenever a new employee is inserted, the trigger executes automatically.
+
+Real-time example: We can use triggers for auditing employee salary changes and maintaining audit records.
+
+Important: SQL Server triggers are statement-level, not row-level. The inserted and deleted logical tables can contain multiple rows.
+
+## 8. INDEXES
+
+### 32. What is a Composite Index?
+
+**Interview Answer:**
+
+A Composite Index is an index created on two or more columns of a table. It helps SQL Server retrieve records efficiently when queries frequently filter or sort using those columns.
+
+**Example:**
+
+```sql
+CREATE NONCLUSTERED INDEX IX_Employee_Name_City
+ON Employee(Name, City);
+```
+
+Here, the index is created on Name and City.
+
+**Real-time example:**
+
+**If an application frequently executes:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE Name = 'Nikhil'
+AND City = 'Hyderabad';
+```
+
+A composite index on Name and City can help improve query performance.
+
+**Important interview point:**
+
+The column order matters.
+
+An index on (Name, City) is generally useful for queries filtering by Name alone or Name and City together. It is not generally as useful for filtering only by City.
+
+### 33. What is a Unique Index?
+
+**Interview Answer:**
+
+A Unique Index ensures that duplicate key values are not allowed in the indexed column or combination of columns. It also helps SQL Server retrieve records efficiently.
+
+**Example:**
+
+```sql
+CREATE UNIQUE INDEX IX_Employee_Email
+ON Employee(Email);
+```
+
+Now SQL Server will not allow duplicate Email values.
+
+**Difference between Unique Index and Unique Constraint:**
+
+- A Unique Constraint enforces a data integrity rule.
+- A Unique Index directly creates an index that enforces uniqueness.
+- SQL Server implements a Unique Constraint using a unique index.
+
+## 9. NORMALIZATION
+
+### 34. What is Normalization?
+
+**Interview Answer:**
+
+Normalization is a database design technique used to organize data into multiple related tables to reduce data duplication and maintain data consistency.
+
+The main purpose is to avoid insertion, update, and deletion anomalies.
+
+There are different Normal Forms.
+
+#### 1NF – First Normal Form
+
+**Interview Answer:**
+
+First Normal Form means each column should contain atomic or single values, and there should not be repeating groups.
+
+**Example of an incorrect table:**
+
+| StudentID | Name   | Subjects  |
+| --------- | ------ | --------- |
+| 1         | Nikhil | SQL, Java |
+
+**Correct 1NF:**
+
+| StudentID | Name   | Subject |
+| --------- | ------ | ------- |
+| 1         | Nikhil | SQL     |
+| 1         | Nikhil | Java    |
+
+Each cell contains a single value.
+
+#### 2NF – Second Normal Form
+
+**Interview Answer:**
+
+Second Normal Form means the table must satisfy 1NF and every non-key column must depend on the entire candidate key, not just part of a composite candidate key.
+
+**Example:**
+
+StudentID + CourseID form a composite primary key.
+
+If StudentName depends only on StudentID, it creates partial dependency.
+
+We separate the data into Student and StudentCourse tables.
+
+#### 3NF – Third Normal Form
+
+**Interview Answer:**
+
+Third Normal Form means the table must satisfy 2NF and should not have transitive dependency. Non-key columns should depend directly on the key.
+
+**Example:**
+
+| EmployeeID | EmployeeName | DeptID | DeptName |
+| ---------- | ------------ | ------ | -------- |
+| 1          | Nikhil       | 10     | IT       |
+
+Here, DeptName depends on DeptID rather than directly on EmployeeID.
+
+We separate the Employee and Department information into two tables.
+
+#### BCNF – Boyce-Codd Normal Form
+
+**Interview Answer:**
+
+BCNF is a stricter version of 3NF. It requires every determinant to be a candidate key.
+
+It handles certain dependency situations that may still exist in tables satisfying 3NF.
+
+**Normalization Summary:**
+
+| Normal Form | Main Rule                                 |
+| ----------- | ----------------------------------------- |
+| 1NF         | Atomic values                             |
+| 2NF         | No partial dependency                     |
+| 3NF         | No transitive dependency                  |
+| BCNF        | Every determinant must be a candidate key |
+
+**Easy way to remember:**
+
+- 1NF – One value in one cell.
+- 2NF – Depend on the complete key.
+- 3NF – Depend only on the key.
+- BCNF – Every determinant must be a candidate key.
+
+## 10. ACID PROPERTIES
+
+### 35. What are ACID Properties?
+
+**Interview Answer:**
+
+ACID properties are the four important properties of database transactions that help maintain data integrity and reliability.
+
+ACID stands for Atomicity, Consistency, Isolation, and Durability.
+
+#### 1. Atomicity
+
+Atomicity means a transaction should be completed entirely or not executed at all.
+
+Example: During a bank transfer, if money is deducted from one account but fails to reach another account, the transaction should be rolled back.
+
+#### 2. Consistency
+
+Consistency ensures that a transaction moves the database from one valid state to another while maintaining defined constraints and rules.
+
+Example: A bank account should not violate its defined balance constraints after a transaction.
+
+#### 3. Isolation
+
+Isolation means multiple transactions should execute without interfering with each other's intermediate results, according to the selected isolation level.
+
+Example: Two users updating the same account should not cause inconsistent data.
+
+#### 4. Durability
+
+Durability means once a transaction is committed, the changes are permanently saved and should survive a system failure, subject to the database's durability configuration.
+
+Example: Once a bank transfer is committed, the transaction should remain saved even if the server restarts.
+
+**Easy way to remember:**
+
+- Atomicity – All or Nothing.
+- Consistency – Valid Data.
+- Isolation – No Interference.
+- Durability – Permanently Saved.
+
+## 11. TRANSACTION ISOLATION LEVELS
+
+### 36. What are Transaction Isolation Levels?
+
+**Interview Answer:**
+
+Transaction Isolation Levels define how transactions interact with each other when multiple users access or modify the same database simultaneously.
+
+SQL Server supports five isolation levels.
+
+| Isolation Level  | Dirty Read | Non-Repeatable Read | Phantom Read |
+| ---------------- | ---------- | ------------------- | ------------ |
+| READ UNCOMMITTED | Possible   | Possible            | Possible     |
+| READ COMMITTED   | Prevented  | Possible            | Possible     |
+| REPEATABLE READ  | Prevented  | Prevented           | Possible     |
+| SERIALIZABLE     | Prevented  | Prevented           | Prevented    |
+| SNAPSHOT         | Prevented  | Prevented           | Prevented    |
+
+#### 1. READ UNCOMMITTED
+
+Allows transactions to read uncommitted changes made by other transactions.
+
+It provides the lowest isolation level and can cause dirty reads.
+
+#### 2. READ COMMITTED
+
+Prevents dirty reads by allowing transactions to read only committed data.
+
+It is the default isolation level in SQL Server.
+
+It can still allow non-repeatable reads and phantom reads.
+
+#### 3. REPEATABLE READ
+
+Ensures that if a transaction reads a row, another transaction cannot modify or delete that row until the first transaction completes.
+
+However, new rows matching the query condition can still be inserted.
+
+#### 4. SERIALIZABLE
+
+Provides the highest locking-based isolation level.
+
+It prevents dirty reads, non-repeatable reads, and phantom reads by using range locks where required.
+
+#### 5. SNAPSHOT
+
+Uses row versioning to provide a transactionally consistent view of the data as of the beginning of the transaction.
+
+It reduces reader-writer blocking but requires snapshot isolation to be enabled in the database.
+
+**Example:**
+
+```sql
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+BEGIN TRANSACTION;
+
+SELECT *
+FROM Employee
+WHERE Salary > 30000;
+
+COMMIT;
+```
+
+## 12. DIRTY READ, PHANTOM READ AND NON-REPEATABLE READ
+
+These three questions are very important in SQL Server DBA interviews.
+
+### 37. What is a Dirty Read?
+
+**Interview Answer:**
+
+A Dirty Read occurs when one transaction reads data that has been modified by another transaction but not yet committed.
+
+If the second transaction rolls back, the first transaction has read data that was never permanently saved.
+
+**Example:**
+
+**Transaction 1:**
+
+```sql
+BEGIN TRANSACTION;
+
+UPDATE Employee
+SET Salary = 50000
+WHERE ID = 1;
+
+-- Not committed yet
+```
+
+**Transaction 2:**
+
+```sql
+SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
+
+SELECT Salary
+FROM Employee
+WHERE ID = 1;
+```
+
+Transaction 2 may read the uncommitted salary of 50,000.
+
+If Transaction 1 rolls back, that value disappears.
+
+Remember: Reading uncommitted data is called Dirty Read.
+
+### 38. What is a Non-Repeatable Read?
+
+**Interview Answer:**
+
+A Non-Repeatable Read occurs when one transaction reads the same row twice and gets different values because another transaction updated or deleted that row and committed the changes in between.
+
+**Example:**
+
+**Transaction 1:**
+
+```sql
+BEGIN TRANSACTION;
+
+SELECT Salary
+FROM Employee
+WHERE ID = 1;
+```
+
+**Transaction 2:**
+
+```sql
+UPDATE Employee
+SET Salary = 60000
+WHERE ID = 1;
+
+COMMIT;
+```
+
+**Transaction 1 executes again:**
+
+```sql
+SELECT Salary
+FROM Employee
+WHERE ID = 1;
+```
+
+Now Transaction 1 may receive a different salary.
+
+Remember: Same row, different value.
+
+### 39. What is a Phantom Read?
+
+**Interview Answer:**
+
+A Phantom Read occurs when one transaction executes the same query twice and gets a different number of rows because another transaction inserted or deleted rows matching the query condition and committed the changes.
+
+**Example:**
+
+**Transaction 1:**
+
+```sql
+BEGIN TRANSACTION;
+
+SELECT *
+FROM Employee
+WHERE Salary > 30000;
+```
+
+**Transaction 2:**
+
+```sql
+INSERT INTO Employee
+VALUES (10, 'Ravi', 50000);
+
+COMMIT;
+```
+
+Transaction 1 executes the same SELECT query again.
+
+Now it may receive an additional row.
+
+Remember: Same query, different number of rows.
+
+Difference Between These Three
+
+| Problem             | Meaning                           | Example               |
+| ------------------- | --------------------------------- | --------------------- |
+| Dirty Read          | Reading uncommitted data          | Reading before COMMIT |
+| Non-Repeatable Read | Same row returns different values | Salary changed        |
+| Phantom Read        | Same query returns different rows | New employee inserted |
+
+**Interview memory trick:**
+
+- Dirty = Uncommitted data.
+- Non-Repeatable = Changed value.
+- Phantom = Changed number of rows.
+
+## 13. OPTIMISTIC AND PESSIMISTIC LOCKING
+
+### 40. What is Optimistic Locking?
+
+**Interview Answer:**
+
+Optimistic Locking assumes that multiple users can access the same data without frequently conflicting with each other.
+
+It allows users to work on data and checks for conflicts when they attempt to update it.
+
+If another user has modified the record, the update can be rejected.
+
+SQL Server commonly supports this approach using the ROWVERSION data type.
+
+**Example:**
+
+```sql
+CREATE TABLE Employee
+(
+    ID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Salary INT,
+    RowVer ROWVERSION
+);
+```
+
+When updating, the application checks the original rowversion:
+
+```sql
+UPDATE Employee
+SET Salary = 50000
+WHERE ID = 1
+AND RowVer = @OriginalRowVer;
+```
+
+If another transaction has already changed the row, the update affects zero rows.
+
+### 41. What is Pessimistic Locking?
+
+**Interview Answer:**
+
+Pessimistic Locking assumes that multiple users may try to modify the same data simultaneously.
+
+Therefore, SQL Server uses locks to prevent conflicting modifications while a transaction is working on the data.
+
+**Example:**
+
+```sql
+BEGIN TRANSACTION;
+
+SELECT *
+FROM Employee WITH (UPDLOCK)
+WHERE ID = 1;
+
+UPDATE Employee
+SET Salary = 50000
+WHERE ID = 1;
+
+COMMIT;
+```
+
+Here, UPDLOCK requests update locks on the selected rows until the transaction completes.
+
+Difference Between Optimistic and Pessimistic Locking
+
+| Optimistic Locking                  | Pessimistic Locking                             |
+| ----------------------------------- | ----------------------------------------------- |
+| Assumes conflicts are less frequent | Assumes conflicts may occur                     |
+| Checks for conflicts during update  | Uses locks to prevent conflicting modifications |
+| Often uses ROWVERSION               | Uses SQL Server locks                           |
+| Suitable for low-conflict scenarios | Suitable for high-conflict scenarios            |
+
+**Real-time example:**
+
+- Optimistic: Two users edit a profile, and the application checks whether someone else saved changes first.
+- Pessimistic: A transaction locks a bank account record while processing a balance update.
+
+## 14. INDEX SEEK, INDEX SCAN AND PARTIALLY READ
+
+### 42. What is Index Seek?
+
+**Interview Answer:**
+
+Index Seek means SQL Server uses an index to directly locate the required records instead of reading the entire index.
+
+It is generally efficient when the query retrieves a small number of records using indexed search conditions.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE ID = 10;
+```
+
+If ID has a suitable index, SQL Server may perform an Index Seek.
+
+### 43. What is Index Scan?
+
+**Interview Answer:**
+
+Index Scan means SQL Server reads through the index to find the required records. Depending on the query, it may read a large portion or the entire index.
+
+It can happen when the query needs many records or when the filtering conditions do not allow an efficient seek.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee;
+```
+
+SQL Server may perform an Index Scan or a Table Scan, depending on the available indexes and execution plan.
+
+Index Seek vs Index Scan
+
+| Index Seek                            | Index Scan                                       |
+| ------------------------------------- | ------------------------------------------------ |
+| Locates specific records              | Reads through index pages                        |
+| Often efficient for selective queries | Can be efficient for queries returning many rows |
+| Usually reads fewer pages             | May read more pages                              |
+| Uses index search conditions          | Scans index pages                                |
+
+**Important interview point:**
+
+An Index Scan is not always bad. If a query retrieves a large percentage of the table, scanning can be more efficient than performing many individual seeks.
+
+### 44. What is a Partially Read Operation?
+
+The term Partially Read is not a standard SQL Server execution-plan operator like Index Seek or Index Scan.
+
+If the interviewer means partially reading data pages, you can explain:
+
+**Interview Answer:**
+
+SQL Server reads data from storage in units called pages. Depending on the query and execution plan, it may read only the required pages instead of reading the entire table or index.
+
+For example, when a query searches for one employee using a suitable index, SQL Server may access only a limited number of index and data pages.
+
+**To check page-level reads, we can use:**
+
+```sql
+SET STATISTICS IO ON;
+
+SELECT *
+FROM Employee
+WHERE ID = 10;
+
+SET STATISTICS IO OFF;
+```
+
+This displays logical reads and physical reads.
+
+- Logical Reads – Pages read from the buffer pool.
+- Physical Reads – Pages read from disk into memory.
+
+Interview tip: If the interviewer uses the term Partially Read, ask whether they mean partial page reads, logical/physical reads, or partial database restoration.
+
+## 15. DATABASE PARTITIONING
+
+### 45. What is Database Partitioning?
+
+**Interview Answer:**
+
+Database Partitioning is a technique used to divide a large table or index into smaller, manageable pieces called partitions while maintaining it as a single logical table.
+
+It helps with managing large databases, improving maintenance operations, and sometimes improving query performance.
+
+**Real-time example:**
+
+Imagine an EmployeeTransaction table containing 10 crore records.
+
+Instead of managing everything as one large table, we can divide the data based on transaction dates.
+
+- Partition 1 – January to March.
+- Partition 2 – April to June.
+- Partition 3 – July to September.
+- Partition 4 – October to December.
+
+This makes it easier to manage historical data and perform partition-level maintenance.
+
+Types of Partitioning
+
+1. Horizontal Partitioning
+
+Horizontal partitioning divides rows into multiple partitions based on a particular column.
+
+Example: Divide transaction records based on year.
+
+2. Vertical Partitioning
+
+Vertical partitioning divides columns into separate tables.
+
+**Example:**
+
+**Original table:**
+
+| ID  | Name | Salary | Address |
+| --- | ---- | ------ | ------- |
+
+**Split into:**
+
+**Employee:**
+
+| ID  | Name |
+| --- | ---- |
+
+**EmployeeDetails:**
+
+| ID  | Salary | Address |
+| --- | ------ | ------- |
+
+How to Implement Partitioning in SQL Server?
+
+**SQL Server supports table partitioning using:**
+
+1. Partition Function.
+2. Partition Scheme.
+3. Partitioned Table or Index.
+
+Step 1: Create Partition Function
+
+```sql
+CREATE PARTITION FUNCTION PF_EmployeeDate (DATE)
+AS RANGE RIGHT FOR VALUES
+(
+    '2026-04-01',
+    '2026-07-01',
+    '2026-10-01'
+);
+```
+
+Step 2: Create Partition Scheme
+
+```sql
+CREATE PARTITION SCHEME PS_EmployeeDate
+AS PARTITION PF_EmployeeDate
+ALL TO ([PRIMARY]);
+```
+
+Step 3: Create Partitioned Table
+
+```sql
+CREATE TABLE EmployeeTransactions
+(
+    ID INT,
+    EmployeeName VARCHAR(50),
+    TransactionDate DATE
+)
+ON PS_EmployeeDate(TransactionDate);
+```
+
+## 15. DATABASE PARTITIONING
+ 
+### 45. What is Database Partitioning?
+ 
+**Interview Answer:**
+ 
+Database Partitioning is a technique used to divide a large table or index into smaller, manageable pieces called partitions while maintaining it as a single logical table.
+ 
+It helps with managing large databases, improving maintenance operations, and sometimes improving query performance.
+ 
+**Real-time example:**
+ 
+Imagine an EmployeeTransaction table containing 10 crore records.
+ 
+Instead of managing everything as one large table, we can divide the data based on transaction dates.
+ 
+- Partition 1 – January to March.
+- Partition 2 – April to June.
+- Partition 3 – July to September.
+- Partition 4 – October to December.
+ 
+This makes it easier to manage historical data and perform partition-level maintenance.
+ 
+Types of Partitioning
+ 
+1. Horizontal Partitioning
+ 
+Horizontal partitioning divides rows into multiple partitions based on a particular column.
+ 
+Example: Divide transaction records based on year.
+ 
+2. Vertical Partitioning
+ 
+Vertical partitioning divides columns into separate tables.
+ 
+**Example:**
+ 
+**Original table:**
+ 
+| ID  | Name | Salary | Address |
+| --- | ---- | ------ | ------- |
+ 
+**Split into:**
+ 
+**Employee:**
+ 
+| ID  | Name |
+| --- | ---- |
+ 
+**EmployeeDetails:**
+ 
+| ID  | Salary | Address |
+| --- | ------ | ------- |
+ 
+How to Implement Partitioning in SQL Server?
+ 
+**SQL Server supports table partitioning using:**
+ 
+1. Partition Function.
+2. Partition Scheme.
+3. Partitioned Table or Index.
+ 
+Step 1: Create Partition Function
+ 
+```sql
+CREATE PARTITION FUNCTION PF_EmployeeDate (DATE)
+AS RANGE RIGHT FOR VALUES
+(
+    '2026-04-01',
+    '2026-07-01',
+    '2026-10-01'
+);
+```
+ 
+Step 2: Create Partition Scheme
+ 
+```sql
+CREATE PARTITION SCHEME PS_EmployeeDate
+AS PARTITION PF_EmployeeDate
+ALL TO ([PRIMARY]);
+```
+ 
+Step 3: Create Partitioned Table
+ 
+```sql
+CREATE TABLE EmployeeTransactions
+(
+    ID INT,
+    EmployeeName VARCHAR(50),
+    TransactionDate DATE
+)
+ON PS_EmployeeDate(TransactionDate);
+```
+ 
+Now SQL Server distributes rows into partitions based on TransactionDate.
+ 
+## 16. DATA MASKING IN SQL SERVER
+ 
+### 46. What is Data Masking?
+ 
+**Interview Answer:**
+ 
+Data masking is a security technique used to hide sensitive information such as mobile numbers, email addresses, credit card numbers and personal details from unauthorized users.
+ 
+It helps protect confidential information while allowing developers and support teams to work with the database.
+ 
+### 47. What are the types of Data Masking?
+ 
+**Interview Answer:**
+ 
+There are two commonly discussed approaches:
+ 
+#### 1. Static Data Masking
+ 
+Static data masking replaces actual sensitive information with masked or fictitious values in a separate copy of the database.
+ 
+It is mainly used in development and testing environments.
+ 
+**Example:**
+ 
+- Actual mobile number: 9876543210
+- Masked mobile number: XXXXXXXXXX
+ 
+The original sensitive information is not available in the masked copy.
+ 
+#### 2. Dynamic Data Masking
+ 
+Dynamic Data Masking hides sensitive information when unauthorized users query the database.
+ 
+The original data remains unchanged in the database.
+ 
+It is useful when developers or support teams need database access without seeing confidential information.
+ 
+### 48. How do you implement Dynamic Data Masking in SQL Server?
+ 
+**Step 1: Create a table**
+ 
+```sql
+CREATE TABLE Employee
+(
+    ID INT,
+    EmpName VARCHAR(50),
+    MobileNumber VARCHAR(10),
+    Email VARCHAR(100)
+);
+```
+ 
+**Step 2: Apply masking**
+ 
+For mobile numbers:
+ 
+```sql
+ALTER TABLE Employee
+ALTER COLUMN MobileNumber
+ADD MASKED WITH
+(FUNCTION = 'partial(0,"XXXXXXX",3)');
+```
+ 
+For email:
+ 
+```sql
+ALTER TABLE Employee
+ALTER COLUMN Email
+ADD MASKED WITH
+(FUNCTION = 'email()');
+```
+ 
+**Step 3: Create a user**
+ 
+```sql
+CREATE USER TestUser WITHOUT LOGIN;
+```
+ 
+**Step 4: Grant SELECT permission**
+ 
+```sql
+GRANT SELECT ON Employee TO TestUser;
+```
+ 
+When TestUser queries the table, the sensitive information will be masked.
+ 
+An authorized user with the appropriate UNMASK permission can view the original values.
+ 
+### 49. What are the Dynamic Data Masking functions?
+ 
+SQL Server provides four main masking functions.
+ 
+| Function  | Purpose                                                               |
+| --------- | --------------------------------------------------------------------- |
+| DEFAULT() | Hides the complete value using a default mask.                        |
+| EMAIL()   | Masks an email address.                                               |
+| PARTIAL() | Displays selected characters and masks the remaining characters.      |
+| RANDOM()  | Displays a random value within a specified range for numeric columns. |
+ 
+## 17. SQL INJECTION AND HOW TO PREVENT IT
+ 
+### 50. What is SQL Injection?
+ 
+**Interview Answer:**
+ 
+SQL Injection is a security vulnerability in which an attacker inserts malicious SQL statements through application input fields to manipulate or access the database without proper authorization.
+ 
+Using SQL Injection, an attacker may access sensitive information, bypass authentication, modify records or delete database information.
+ 
+### 51. How do you prevent or reduce SQL Injection?
+ 
+There are five important methods.
+ 
+#### 1. Use Parameterized Queries
+ 
+Instead of directly concatenating user input into SQL statements, use parameterized queries.
+ 
+**Example:**
+ 
+```sql
+DECLARE @Username VARCHAR(50) = 'Nikhil';
+ 
+EXEC sp_executesql
+N'SELECT * FROM Employee
+WHERE EmpName = @Name',
+N'@Name VARCHAR(50)',
+@Name = @Username;
+```
+ 
+This ensures that user input is treated as a parameter rather than executable SQL code.
+ 
+#### 2. Implement Least Privilege
+ 
+Provide users and application accounts only the permissions they require.
+ 
+Avoid unnecessary sysadmin and db_owner permissions.
+ 
+#### 3. Validate User Input
+ 
+Validate input based on expected data types, formats and lengths.
+ 
+#### 4. Avoid Unsafe Dynamic SQL
+ 
+Avoid directly concatenating user input into dynamic SQL statements.
+ 
+Use `sp_executesql` with parameters wherever dynamic SQL is required.
+ 
+#### 5. Apply Security Updates
+ 
+Regularly update SQL Server, application frameworks and database drivers with supported security patches.
+ 
+## 18. TOO MANY CONNECTIONS IN SQL SERVER – HOW TO TROUBLESHOOT
+ 
+### 52. What is a Too Many Connections issue?
+ 
+**Interview Answer:**
+ 
+A too-many-connections issue occurs when an application or multiple users create excessive connections to SQL Server.
+ 
+This can cause resource pressure, application timeouts and connection failures.
+ 
+Common reasons include connection leaks, improper connection pooling, high application traffic and long-running queries.
+ 
+### 53. How do you troubleshoot too many connections?
+ 
+**Interview Answer:**
+ 
+First, I will check the number of active connections on the SQL Server.
+ 
+Then, I will identify which application, login or client machine is creating the highest number of connections.
+ 
+I will investigate whether connections are properly released or whether there is a connection leak.
+ 
+I will also check long-running queries, blocking sessions and SQL Server resource utilization.
+ 
+Based on the findings, I will coordinate with the application team to optimize connection pooling and ensure connections are properly closed.
+ 
+If necessary, I will terminate confirmed unnecessary sessions after checking their impact.
+ 
+Finally, I will monitor the server and verify that application connectivity has returned to normal.
+ 
+### 54. How do you check active connections?
+ 
+```sql
+SELECT
+    login_name,
+    host_name,
+    program_name,
+    COUNT(*) AS ConnectionCount
+FROM sys.dm_exec_sessions
+WHERE is_user_process = 1
+GROUP BY
+    login_name,
+    host_name,
+    program_name
+ORDER BY ConnectionCount DESC;
+```
+ 
+This helps identify which application or login is creating the highest number of sessions.
+ 
+### 55. How do you check active sessions?
+ 
+```sql
+SELECT
+    session_id,
+    login_name,
+    host_name,
+    program_name,
+    status,
+    login_time
+FROM sys.dm_exec_sessions
+WHERE is_user_process = 1;
+```
+ 
+## 19. ENCRYPTION, ENCRYPTION AT REST AND ENCRYPTION IN TRANSIT
+ 
+### 56. What is Encryption?
+ 
+**Interview Answer:**
+ 
+Encryption is a security technique used to convert readable information into an unreadable format to protect sensitive data from unauthorized access.
+ 
+SQL Server supports encryption to protect data stored on disk and data transferred over the network.
+ 
+There are two important concepts: Encryption at Rest and Encryption in Transit.
+ 
+### 57. What is Encryption at Rest?
+ 
+**Interview Answer:**
+ 
+Encryption at Rest means protecting data stored on physical storage, database files and backup files.
+ 
+SQL Server provides a feature called Transparent Data Encryption (TDE).
+ 
+TDE encrypts database files and backups to protect data from unauthorized access at the storage level.
+ 
+**Example:**
+ 
+Suppose someone gains unauthorized access to the physical storage containing database files.
+ 
+Because TDE is enabled, the database files remain encrypted.
+ 
+### 58. What is Encryption in Transit?
+ 
+**Interview Answer:**
+ 
+Encryption in Transit means protecting data while it travels between the application and SQL Server over the network.
+ 
+SQL Server uses TLS to establish encrypted communication between the client application and the database server.
+ 
+For example, when an application sends customer information to SQL Server, TLS helps protect that information from being intercepted or read by unauthorized people during transmission.
+ 
+### 59. Difference between Encryption at Rest and Encryption in Transit
+ 
+| Encryption at Rest                   | Encryption in Transit                           |
+| ------------------------------------ | ----------------------------------------------- |
+| Protects stored data.                | Protects transmitted data.                      |
+| Data is encrypted on disk.           | Data is encrypted over the network.             |
+| TDE is commonly used.                | TLS is commonly used.                           |
+| Protects database files and backups. | Protects application-to-database communication. |
+ 
+## 20. DIFFERENCE BETWEEN SSL AND TLS
+ 
+### 60. What is SSL?
+ 
+SSL stands for Secure Sockets Layer.
+ 
+It is an older cryptographic protocol used to establish secure communication between applications over a network.
+ 
+However, SSL is now deprecated because of security vulnerabilities.
+ 
+### 61. What is TLS?
+ 
+TLS stands for Transport Layer Security.
+ 
+It is the modern successor to SSL and provides secure communication through encryption, authentication and data integrity.
+ 
+SQL Server uses TLS to protect communication between applications and the database server.
+ 
+### 62. Difference between SSL and TLS
+ 
+| SSL                                 | TLS                                               |
+| ----------------------------------- | ------------------------------------------------- |
+| Secure Sockets Layer.               | Transport Layer Security.                         |
+| Older security protocol.            | Modern security protocol.                         |
+| Deprecated.                         | Currently used.                                   |
+| Has known security vulnerabilities. | Provides stronger security.                       |
+| Older versions are insecure.        | TLS 1.2 and TLS 1.3 are modern protocol versions. |
+ 
+## 21. FAILOVER VS SWITCHOVER IN SQL SERVER
+ 
+### 63. What is Failover?
+ 
+**Interview Answer:**
+ 
+Failover is the process of switching database services from the primary server to the secondary server when the primary server fails or becomes unavailable.
+ 
+It can happen automatically or manually, depending on the High Availability configuration.
+ 
+The main purpose of failover is to minimize application downtime and maintain business continuity.
+ 
+**Example:**
+ 
+Suppose we have two SQL Servers:
+ 
+- Server A – Primary Server.
+- Server B – Secondary Server.
+ 
+If Server A suddenly crashes due to hardware failure or an unexpected outage, the database service moves to Server B.
+ 
+This process is called Failover.
+ 
+### 64. What is Switchover?
+ 
+**Interview Answer:**
+ 
+Switchover is a planned and controlled process of moving database services from the primary server to the secondary server.
+ 
+It is generally performed during scheduled maintenance, Windows patching, SQL Server upgrades or infrastructure activities.
+ 
+**Example:**
+ 
+Suppose Server A is the primary server and Server B is the secondary server.
+ 
+If we need to perform Windows patching on Server A, we can manually move the database service to Server B.
+ 
+After completing the maintenance, we can switch the service back to Server A.
+ 
+This process is called Switchover.
+ 
+### 65. Difference between Failover and Switchover
+ 
+| Failover                                         | Switchover                                           |
+| ------------------------------------------------ | ---------------------------------------------------- |
+| Generally happens due to unexpected failure.     | Happens due to planned maintenance.                  |
+| Can be automatic or manual.                      | Usually planned and controlled.                      |
+| Primary server becomes unavailable or unhealthy. | Primary server is normally healthy.                  |
+| Focuses on restoring availability.               | Focuses on planned workload movement.                |
+| Data loss may occur depending on configuration.  | Normally performed after confirming synchronization. |
+| Example: Hardware failure.                       | Example: Windows patching.                           |
+ 
+
