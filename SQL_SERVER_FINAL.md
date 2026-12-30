@@ -122,17 +122,18 @@
     - [**Estimated Execution Plan**](#estimated-execution-plan)
     - [**Actual Execution Plan**](#actual-execution-plan)
     - [72. What is Query Cost in SQL Server](#72-what-is-query-cost-in-sql-server)
-    - [73. What is Plan Cache in SQL Server](#73-what-is-plan-cache-in-sql-server)
-    - [74. What is Plan Regression in SQL Server](#74-what-is-plan-regression-in-sql-server)
-    - [75. What is a Missing Index in SQL Server](#75-what-is-a-missing-index-in-sql-server)
-    - [76. What are Statistics in SQL Server](#76-what-are-statistics-in-sql-server)
-    - [77. How do you update Statistics in SQL Server](#77-how-do-you-update-statistics-in-sql-server)
+    - [73. What is Query Store in SQL Server?](#73-what-is-query-store-in-sql-server)
+    - [74. What is Plan Cache in SQL Server](#74-what-is-plan-cache-in-sql-server)
+    - [75. What is Plan Regression in SQL Server](#75-what-is-plan-regression-in-sql-server)
+    - [76. What is a Missing Index in SQL Server](#76-what-is-a-missing-index-in-sql-server)
+    - [77. What are Statistics in SQL Server](#77-what-are-statistics-in-sql-server)
+    - [78. How do you update Statistics in SQL Server](#78-how-do-you-update-statistics-in-sql-server)
     - [**1. Update statistics for a particular table:**](#1-update-statistics-for-a-particular-table)
     - [**2. Update statistics for a particular index or statistics object:**](#2-update-statistics-for-a-particular-index-or-statistics-object)
     - [**3. Update statistics with FULLSCAN:**](#3-update-statistics-with-fullscan)
     - [**4. Update statistics for the entire database:**](#4-update-statistics-for-the-entire-database)
-    - [78. What is Cardinality Estimation in SQL Server](#78-what-is-cardinality-estimation-in-sql-server)
-    - [79. What is a Slow Running Query in SQL Server](#79-what-is-a-slow-running-query-in-sql-server)
+    - [79. What is Cardinality Estimation in SQL Server](#79-what-is-cardinality-estimation-in-sql-server)
+    - [80. What is a Slow Running Query in SQL Server](#80-what-is-a-slow-running-query-in-sql-server)
     - [**Common reasons for slow-running queries include:**](#common-reasons-for-slow-running-queries-include)
 
 ---
@@ -2124,7 +2125,24 @@ The Query Optimizer generally prefers Plan A because it has a lower estimated co
 
 ---
 
-### 73. What is Plan Cache in SQL Server
+### 73. What is Query Store in SQL Server?
+
+- Query Store is a feature in SQL Server that keeps track of query execution history, execution plans, and performance details over time.
+
+- It helps DBAs identify which queries are running slowly, check changes in execution plans, and troubleshoot performance issues.
+
+- As a DBA, I use Query Store to monitor query performance and identify queries whose performance has decreased over time.
+
+**Example:**
+
+- A query was running in 2 seconds yesterday.
+- Today, the same query is taking 15 seconds.
+- Using Query Store, we can compare the previous and current execution plans.
+- This helps us identify the reason for the performance difference.
+
+---
+
+### 74. What is Plan Cache in SQL Server
 
 - Plan Cache is a memory area in SQL Server where execution plans are stored after queries are compiled.
 
@@ -2142,7 +2160,7 @@ WHERE EmployeeID = 101;
 
 ---
 
-### 74. What is Plan Regression in SQL Server
+### 75. What is Plan Regression in SQL Server
 
 - Plan Regression happens when a query that was running fast earlier suddenly becomes slow because SQL Server starts using a different execution plan that takes more time to execute.
 
@@ -2156,7 +2174,7 @@ WHERE EmployeeID = 101;
 
 ---
 
-### 75. What is a Missing Index in SQL Server
+### 76. What is a Missing Index in SQL Server
 
 - A Missing Index means SQL Server identifies that a query could run faster if an appropriate index were created on the required table columns.
 
@@ -2170,7 +2188,7 @@ WHERE EmployeeID = 101;
 
 ---
 
-### 76. What are Statistics in SQL Server
+### 77. What are Statistics in SQL Server
 
 - Statistics in SQL Server are objects that contain information about the distribution of data in table columns and indexes.
 
@@ -2178,7 +2196,7 @@ WHERE EmployeeID = 101;
 
 ---
 
-### 77. How do you update Statistics in SQL Server
+### 78. How do you update Statistics in SQL Server
 
 - Updating Statistics means refreshing the information about data distribution in a table or index.
 
@@ -2215,7 +2233,7 @@ EXEC sp_updatestats;
 
 ---
 
-### 78. What is Cardinality Estimation in SQL Server
+### 79. What is Cardinality Estimation in SQL Server
 
 - Cardinality Estimation is the process of estimating how many rows will be returned by a query.
 
@@ -2225,7 +2243,7 @@ EXEC sp_updatestats;
 
 ---
 
-### 79. What is a Slow Running Query in SQL Server
+### 80. What is a Slow Running Query in SQL Server
 
 - A Slow Running Query is a query that takes more time or consumes more resources than expected to complete its execution.
 
