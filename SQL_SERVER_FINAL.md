@@ -112,6 +112,28 @@
     - [63. What is Failover?](#63-what-is-failover)
     - [64. What is Switchover?](#64-what-is-switchover)
     - [65. Difference between Failover and Switchover](#65-difference-between-failover-and-switchover)
+  - [22. Query Performance \& Optimization](#22-query-performance--optimization)
+    - [66 What is Parameter Sniffing in SQL Server?](#66-what-is-parameter-sniffing-in-sql-server)
+    - [67. What is a SARGable Query in SQL Server?](#67-what-is-a-sargable-query-in-sql-server)
+    - [68. What is a Non-SARGable Query in SQL Server](#68-what-is-a-non-sargable-query-in-sql-server)
+    - [69. What is Query Optimization in SQL Server](#69-what-is-query-optimization-in-sql-server)
+    - [70. What is an Execution Plan in SQL Server?](#70-what-is-an-execution-plan-in-sql-server)
+    - [71. Difference between Estimated and Actual Execution Plans](#71-difference-between-estimated-and-actual-execution-plans)
+    - [**Estimated Execution Plan**](#estimated-execution-plan)
+    - [**Actual Execution Plan**](#actual-execution-plan)
+    - [72. What is Query Cost in SQL Server](#72-what-is-query-cost-in-sql-server)
+    - [73. What is Plan Cache in SQL Server](#73-what-is-plan-cache-in-sql-server)
+    - [74. What is Plan Regression in SQL Server](#74-what-is-plan-regression-in-sql-server)
+    - [75. What is a Missing Index in SQL Server](#75-what-is-a-missing-index-in-sql-server)
+    - [76. What are Statistics in SQL Server](#76-what-are-statistics-in-sql-server)
+    - [77. How do you update Statistics in SQL Server](#77-how-do-you-update-statistics-in-sql-server)
+    - [**1. Update statistics for a particular table:**](#1-update-statistics-for-a-particular-table)
+    - [**2. Update statistics for a particular index or statistics object:**](#2-update-statistics-for-a-particular-index-or-statistics-object)
+    - [**3. Update statistics with FULLSCAN:**](#3-update-statistics-with-fullscan)
+    - [**4. Update statistics for the entire database:**](#4-update-statistics-for-the-entire-database)
+    - [78. What is Cardinality Estimation in SQL Server](#78-what-is-cardinality-estimation-in-sql-server)
+    - [79. What is a Slow Running Query in SQL Server](#79-what-is-a-slow-running-query-in-sql-server)
+    - [**Common reasons for slow-running queries include:**](#common-reasons-for-slow-running-queries-include)
 
 ---
 
@@ -1995,4 +2017,228 @@ This process is called Switchover.
 | Data loss may occur depending on configuration.  | Normally performed after confirming synchronization. |
 | Example: Hardware failure.                       | Example: Windows patching.                           |
  
+---
+
+## 22. Query Performance & Optimization
+
+### 66 What is Parameter Sniffing in SQL Server?
+
+- Parameter Sniffing happens when SQL Server uses the parameter values from the first execution of a stored procedure to create an execution plan.
+
+- SQL Server saves that execution plan in the plan cache and reuses it for future executions, even when different parameter values are passed.
+
+- Sometimes, the cached execution plan may not work efficiently for different parameter values, which can cause performance issues.
+
+---
+
+### 67. What is a SARGable Query in SQL Server?
+
+- SARGable stands for Search ARGument Able. A SARGable query is a query written in such a way that SQL Server can efficiently use an available index to find the required data.
+
+- It helps SQL Server search for specific records instead of scanning the entire table, which can improve query performance.
+
+**Example:**
+
+- Suppose we have an Employee table with an index on the Salary column.
+
+**❌ Non-SARGable query:**
+
+```sql
+SELECT * FROM Employee
+WHERE Salary * 2 > 50000;
+```
+
+**✅ SARGable query:**
+
+```sql
+SELECT * FROM Employee
+WHERE Salary > 25000;
+```
+
+---
+
+### 68. What is a Non-SARGable Query in SQL Server
+
+- A Non-SARGable query is a query written in such a way that SQL Server cannot efficiently use an available index to find the required data.
+
+- This commonly happens when we apply functions or calculations directly to an indexed column in the WHERE condition.
+
+- As a result, SQL Server may perform an Index Scan instead of an efficient Index Seek, which can affect query performance.
+
+---
+
+### 69. What is Query Optimization in SQL Server
+
+- Query Optimization is the process of improving a query so that it executes faster and uses fewer resources.
+
+- SQL Server uses the Query Optimizer to analyze the query, check available indexes and statistics, and choose the most efficient execution plan.
+
+**Example:**
+
+- A query is taking 20 seconds to retrieve data.
+- We check the execution plan and identify that SQL Server is scanning the entire table.
+- We create an appropriate index and improve the query.
+- Now, the query may execute in 3 seconds.
+
+---
+
+### 70. What is an Execution Plan in SQL Server?
+
+- An Execution Plan is a graphical or textual representation of how SQL Server executes a query.
+
+- It shows the operations performed by SQL Server to retrieve or modify data.
+
+- As a DBA, we use execution plans to identify performance bottlenecks and understand how SQL Server accesses data.
+
+---
+
+### 71. Difference between Estimated and Actual Execution Plans
+
+### **Estimated Execution Plan**
+
+- It does not execute the query.
+- It shows estimated rows and estimated operator costs.
+- It is useful for checking the expected execution strategy before running a query.
+- Shortcut: Ctrl + L
+
+### **Actual Execution Plan**
+- It executes the query and displays the execution plan.
+- It shows actual rows processed and execution statistics.
+- It is useful for identifying performance bottlenecks.
+- Shortcut: Ctrl + M
+
+---
+
+### 72. What is Query Cost in SQL Server
+
+- Query Cost is an estimated value calculated by the SQL Server Query Optimizer to understand how much effort or resources are required to execute a query.
+
+**Example:**
+
+Suppose SQL Server has two possible execution plans:
+
+- Plan A: Estimated cost 20%.
+- Plan B: Estimated cost 80%.
+
+The Query Optimizer generally prefers Plan A because it has a lower estimated cost.
+
+---
+
+### 73. What is Plan Cache in SQL Server
+
+- Plan Cache is a memory area in SQL Server where execution plans are stored after queries are compiled.
+
+- When the same or similar query executes again and its cached plan can be reused, SQL Server may reuse that execution plan instead of compiling a new one.
+
+**Example:**
+
+- Suppose we execute:
+
+```sql
+SELECT *
+FROM Employee
+WHERE EmployeeID = 101;
+```
+
+---
+
+### 74. What is Plan Regression in SQL Server
+
+- Plan Regression happens when a query that was running fast earlier suddenly becomes slow because SQL Server starts using a different execution plan that takes more time to execute.
+
+- This can happen due to changes in statistics, indexes, parameter values, or other factors that influence plan selection.
+
+**Example:**
+
+- Suppose a query was previously executing in 2 seconds using an Index Seek.
+
+- After some changes, SQL Server generates a different execution plan using an Index Scan, and the query starts taking 20 seconds. This is an example of Plan Regression.
+
+---
+
+### 75. What is a Missing Index in SQL Server
+
+- A Missing Index means SQL Server identifies that a query could run faster if an appropriate index were created on the required table columns.
+
+- SQL Server provides missing index suggestions to help retrieve data faster and improve query performance.
+
+**Example:**
+
+- A query is taking 10 seconds to retrieve data.
+- SQL Server suggests creating an index on a particular column.
+- After creating the appropriate index, the query may execute faster.
+
+---
+
+### 76. What are Statistics in SQL Server
+
+- Statistics in SQL Server are objects that contain information about the distribution of data in table columns and indexes.
+
+- SQL Server uses statistics to estimate how many rows a query will return.
+
+---
+
+### 77. How do you update Statistics in SQL Server
+
+- Updating Statistics means refreshing the information about data distribution in a table or index.
+
+- When a large number of records are inserted, updated, or deleted, existing statistics may become outdated.
+
+- Outdated statistics can lead to incorrect row estimations and inefficient execution plans.
+
+### **1. Update statistics for a particular table:**
+
+```sql
+UPDATE STATISTICS Employee;
+```
+
+### **2. Update statistics for a particular index or statistics object:**
+
+```sql
+UPDATE STATISTICS Employee IX_Employee_Salary;
+```
+
+### **3. Update statistics with FULLSCAN:**
+
+```sql
+UPDATE STATISTICS Employee
+WITH FULLSCAN;
+```
+
+- FULLSCAN reads all rows to build the statistics.
+
+### **4. Update statistics for the entire database:**
+
+```sql
+EXEC sp_updatestats;
+```
+
+---
+
+### 78. What is Cardinality Estimation in SQL Server
+
+- Cardinality Estimation is the process of estimating how many rows will be returned by a query.
+
+- SQL Server uses statistics, data distribution, and other information to estimate the number of rows.
+
+- The Query Optimizer uses these estimated row counts to select an appropriate execution plan.
+
+---
+
+### 79. What is a Slow Running Query in SQL Server
+
+- A Slow Running Query is a query that takes more time or consumes more resources than expected to complete its execution.
+
+- As a DBA, I investigate slow-running queries to identify the root cause and improve database performance.
+
+### **Common reasons for slow-running queries include:**
+
+1. Missing or inappropriate indexes.
+2. Non-SARGable queries.
+3. Outdated statistics.
+4. Parameter sniffing.
+5. Blocking and deadlocks.
+6. Poor execution plans.
+7. Large data scans.
+8. High CPU or disk I/O utilization.
 
