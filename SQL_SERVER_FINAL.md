@@ -113,7 +113,7 @@
     - [64. What is Switchover?](#64-what-is-switchover)
     - [65. Difference between Failover and Switchover](#65-difference-between-failover-and-switchover)
   - [22. Query Performance \& Optimization](#22-query-performance--optimization)
-    - [66 What is Parameter Sniffing in SQL Server?](#66-what-is-parameter-sniffing-in-sql-server)
+    - [66. What is Parameter Sniffing in SQL Server?](#66-what-is-parameter-sniffing-in-sql-server)
     - [67. What is a SARGable Query in SQL Server?](#67-what-is-a-sargable-query-in-sql-server)
     - [68. What is a Non-SARGable Query in SQL Server](#68-what-is-a-non-sargable-query-in-sql-server)
     - [69. What is Query Optimization in SQL Server](#69-what-is-query-optimization-in-sql-server)
@@ -2022,7 +2022,7 @@ This process is called Switchover.
 
 ## 22. Query Performance & Optimization
 
-### 66 What is Parameter Sniffing in SQL Server?
+### 66. What is Parameter Sniffing in SQL Server?
 
 - Parameter Sniffing happens when SQL Server uses the parameter values from the first execution of a stored procedure to create an execution plan.
 
