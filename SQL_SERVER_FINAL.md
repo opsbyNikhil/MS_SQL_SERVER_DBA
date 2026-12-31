@@ -135,6 +135,17 @@
     - [79. What is Cardinality Estimation in SQL Server](#79-what-is-cardinality-estimation-in-sql-server)
     - [80. What is a Slow Running Query in SQL Server](#80-what-is-a-slow-running-query-in-sql-server)
     - [**Common reasons for slow-running queries include:**](#common-reasons-for-slow-running-queries-include)
+  - [23. Blocking, Deadlocks \& Locks](#23-blocking-deadlocks--locks)
+    - [81. What is Blocking in SQL Server](#81-what-is-blocking-in-sql-server)
+    - [82. What is a Deadlock](#82-what-is-a-deadlock)
+    - [84. What is the difference between Blocking and Deadlock](#84-what-is-the-difference-between-blocking-and-deadlock)
+    - [85. How do you identify blocking sessions?](#85-how-do-you-identify-blocking-sessions)
+    - [86. How do you troubleshoot deadlocks](#86-how-do-you-troubleshoot-deadlocks)
+    - [87. What is Lock Escalation](#87-what-is-lock-escalation)
+    - [88. What are the different types of locks in SQL Server](#88-what-are-the-different-types-of-locks-in-sql-server)
+    - [89. What is Optimistic vs Pessimistic Locking](#89-what-is-optimistic-vs-pessimistic-locking)
+    - [90. What is a Shared Lock](#90-what-is-a-shared-lock)
+    - [91. What is an Exclusive Lock?](#91-what-is-an-exclusive-lock)
 
 ---
 
@@ -2260,3 +2271,207 @@ EXEC sp_updatestats;
 7. Large data scans.
 8. High CPU or disk I/O utilization.
 
+
+## 23. Blocking, Deadlocks & Locks
+
+### 81. What is Blocking in SQL Server
+
+- Blocking occurs when one session holds a lock on a resource, and another session waits to access the same resource because of an incompatible lock.
+
+- As a DBA, I identify blocking sessions using DMVs such as ```sp_who2``` and ```sys.dm_exec_requests``` and investigate the root cause.
+
+**Example:**
+
+- Session 1 is updating an employee record but has not committed the transaction.
+- Session 2 tries to read or update the same record.
+- Session 2 has to wait until Session 1 completes its transaction.
+
+---
+
+### 82. What is a Deadlock
+
+- A deadlock occurs when two or more sessions block each other by holding locks on resources that the other sessions need.
+
+- SQL Server automatically detects the deadlock and selects one session as the deadlock victim. It terminates that transaction and rolls it back so that the other session can continue.
+
+**Example:**
+
+- Session 1 locks Table A and requests Table B.
+- Session 2 locks Table B and requests Table A.
+- Both sessions wait for each other.
+- SQL Server detects the deadlock and terminates one transaction.
+
+---
+
+### 84. What is the difference between Blocking and Deadlock
+
+| Blocking                                                                          | Deadlock                                                          |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| One session waits for another session.                                            | Two or more sessions wait for each other.                         |
+| It may be temporary or long-running.                                              | It creates a circular waiting condition.                          |
+| SQL Server does not automatically terminate a session just because it is blocked. | SQL Server automatically selects a victim.                        |
+| The waiting session continues after the lock is released.                         | The victim transaction is rolled back.                            |
+| Can be resolved by completing the blocking transaction.                           | Can be prevented by changing transaction design and access order. |
+
+---
+
+### 85. How do you identify blocking sessions?
+
+- As a DBA, I identify blocking sessions using SQL Server DMVs and system procedures.
+
+**I mainly use the following:**
+
+1. ```sp_who2 –``` To identify active sessions and check the BlkBy column.
+2. ```sys.dm_exec_requests –``` To identify currently executing requests and blocking session IDs.
+3. ```sys.dm_os_waiting_tasks –``` To check sessions waiting for resources.
+4. ```sys.dm_tran_locks –``` To check the locks currently held by sessions.
+
+---
+
+### 86. How do you troubleshoot deadlocks
+
+- As a DBA, when I encounter a deadlock, I first identify the deadlock details using the SQL Server ```system_health``` Extended Events session.
+
+**I follow these steps:**
+
+1. Identify the deadlock using the system_health Extended Events session.
+2. Analyze the deadlock graph to identify the victim session and participating queries.
+3. Identify which tables and resources are involved.
+4. Check the execution plans and indexes.
+5. Review the transaction logic and lock acquisition order.
+6. Work with developers to optimize queries and reduce transaction duration.
+7. Monitor the database to confirm that the deadlock issue is resolved.
+
+```Remember: Identify → Analyze → Find Root Cause → Optimize → Monitor```
+
+---
+
+### 87. What is Lock Escalation
+
+- Lock Escalation is a process in which SQL Server automatically converts multiple lower-level locks, such as row locks or page locks, into a higher-level table lock.
+
+- SQL Server does this to reduce the memory required for managing a large number of locks.
+
+**Example:**
+
+- Suppose a query updates thousands of rows in a table.
+
+- Initially, SQL Server may acquire multiple row-level locks. When lock escalation occurs, SQL Server may convert them into a table-level lock.
+
+---
+
+### 88. What are the different types of locks in SQL Server
+
+- SQL Server uses different types of locks to maintain data consistency and prevent conflicts when multiple users access the database simultaneously
+
+| Lock Type                          | Explanation                                                                   |
+| ---------------------------------- | ----------------------------------------------------------------------------- |
+| Shared (S)                         | Used when reading data. Multiple sessions can acquire shared locks.           |
+| Exclusive (X)                      | Used when modifying data. Prevents other incompatible locks.                  |
+| Update (U)                         | Used when SQL Server prepares to update data.                                 |
+| Intent (IS)                        | Indicates that shared locks exist at a lower level.                           |
+| Intent Exclusive (IX)              | Indicates that exclusive locks exist at a lower level.                        |
+| Shared with Intent Exclusive (SIX) | Shared lock at a higher level with exclusive locks at a lower level.          |
+| Schema Stability (Sch-S)           | Protects the schema while a query is compiling or executing.                  |
+| Schema Modification (Sch-M)        | Used when modifying the table structure.                                      |
+| Bulk Update (BU)                   | Used during certain bulk loading operations.                                  |
+| Key-Range                          | Protects ranges of keys to prevent phantom rows under SERIALIZABLE isolation. |
+
+```Remember: S = Read, X = Modify, U = Update preparation, Intent = Lower-level locks exist```
+
+---
+
+### 89. What is Optimistic vs Pessimistic Locking
+
+- Optimistic and Pessimistic Locking are two approaches used to manage concurrent data access.
+
+**Optimistic Locking:**
+
+- Optimistic Locking assumes that multiple users can access the same data without frequently conflicting with each other.
+- It allows users to work on data and checks for conflicts when they attempt to update it.
+- If another user has modified the record, the update can be rejected.
+- SQL Server commonly supports this approach using the ROWVERSION data type.
+
+**Example:**
+
+```sql
+CREATE TABLE Employee
+(
+    ID INT PRIMARY KEY,
+    Name VARCHAR(50),
+    Salary INT,
+    RowVer ROWVERSION
+);
+```
+
+When updating, the application checks the original rowversion:
+
+```sql
+UPDATE Employee
+SET Salary = 50000
+WHERE ID = 1
+AND RowVer = @OriginalRowVer;
+```
+
+If another transaction has already changed the row, the update affects zero rows.
+
+- In SQL Server, it can be implemented using Row Versioning, such as Snapshot Isolation and Read Committed Snapshot Isolation (RCSI).
+
+**Pessimistic Locking:**
+
+- Pessimistic Locking assumes that multiple users may try to modify the same data simultaneously.
+- Therefore, SQL Server uses locks to prevent conflicting modifications while a transaction is working on the data.
+
+**Example:**
+
+```sql
+BEGIN TRANSACTION;
+
+SELECT *
+FROM Employee WITH (UPDLOCK)
+WHERE ID = 1;
+
+UPDATE Employee
+SET Salary = 50000
+WHERE ID = 1;
+
+COMMIT;
+```
+
+---
+
+### 90. What is a Shared Lock
+
+- A Shared Lock is a lock acquired by SQL Server when a transaction reads data.
+
+- Multiple users can read the same data at the same time because Shared Locks allow multiple read operations.
+
+- However, while a Shared Lock is held, another transaction cannot modify that data until the lock is released.
+
+**Example:**
+
+- Suppose two users are reading the same employee record simultaneously.
+
+- Both users can acquire shared locks and read the data without blocking each other.
+
+```Remember: Shared Lock = Read operation = Multiple readers allowed```
+
+---
+
+### 91. What is an Exclusive Lock?
+
+- An Exclusive Lock is acquired by SQL Server when a transaction modifies data, such as performing INSERT, UPDATE, or DELETE operations.
+
+- An exclusive lock prevents other transactions from acquiring incompatible locks on the same resource until the transaction completes.
+
+- It is generally held until the transaction commits or rolls back.
+
+**Example:**
+
+- Suppose Session 1 updates an employee's salary.
+
+- SQL Server acquires an exclusive lock on the affected resource. Another session cannot modify that resource until the exclusive lock is released.
+
+```Remember: Exclusive Lock = Write operation = Prevents conflicting access```
+
+---
