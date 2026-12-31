@@ -2462,9 +2462,9 @@ COMMIT;
 
 - An Exclusive Lock is acquired by SQL Server when a transaction modifies data, such as performing INSERT, UPDATE, or DELETE operations.
 
-- An exclusive lock prevents other transactions from acquiring incompatible locks on the same resource until the transaction completes.
+- While an Exclusive Lock is held, other transactions cannot modify or read the same data using incompatible locks.
 
-- It is generally held until the transaction commits or rolls back.
+- The lock is generally released when the transaction commits or rolls back.
 
 **Example:**
 
