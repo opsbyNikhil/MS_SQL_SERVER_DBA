@@ -146,6 +146,17 @@
     - [89. What is Optimistic vs Pessimistic Locking](#89-what-is-optimistic-vs-pessimistic-locking)
     - [90. What is a Shared Lock](#90-what-is-a-shared-lock)
     - [91. What is an Exclusive Lock?](#91-what-is-an-exclusive-lock)
+  - [24. SQL Server Troubleshooting](#24-sql-server-troubleshooting)
+    - [92. What will you do if a SQL query is running slowly](#92-what-will-you-do-if-a-sql-query-is-running-slowly)
+    - [93. How do you troubleshoot high CPU utilization](#93-how-do-you-troubleshoot-high-cpu-utilization)
+    - [94. How do you troubleshoot high memory utilization](#94-how-do-you-troubleshoot-high-memory-utilization)
+    - [95. How do you troubleshoot high disk I/O](#95-how-do-you-troubleshoot-high-disk-io)
+    - [96. What will you do if SQL Server connections are increasing continuously](#96-what-will-you-do-if-sql-server-connections-are-increasing-continuously)
+    - [97. What is SQL Server Wait Statistics](#97-what-is-sql-server-wait-statistics)
+    - [98. What are DMVs?](#98-what-are-dmvs)
+    - [99. How do you identify long-running queries](#99-how-do-you-identify-long-running-queries)
+    - [100. How do you identify expensive queries](#100-how-do-you-identify-expensive-queries)
+    - [101. How do you troubleshoot SQL Server performance issues?](#101-how-do-you-troubleshoot-sql-server-performance-issues)
 
 ---
 
@@ -2475,3 +2486,202 @@ COMMIT;
 ```Remember: Exclusive Lock = Write operation = Prevents conflicting access```
 
 ---
+
+## 24. SQL Server Troubleshooting
+
+### 92. What will you do if a SQL query is running slowly
+
+- If a SQL query is running slowly, first I will identify the problematic query using DMVs or Query Store.
+
+- Then I will check the Actual Execution Plan to identify expensive operations such as table scans, index scans, or missing indexes.
+
+- I will also check statistics, blocking, wait types, and query performance.
+
+- Based on the findings, I will optimize the query, update statistics, or create or rebuild indexes if required.
+
+**Example:**
+
+- If a query is performing a table scan instead of an index seek, I will check whether an appropriate index is available.
+
+---
+
+### 93. How do you troubleshoot high CPU utilization
+
+- If SQL Server CPU utilization is high, first I will check whether the CPU usage is coming from SQL Server or other applications.
+
+- Then I will identify high CPU-consuming queries using DMVs or Query Store.
+
+- I will check execution plans, missing indexes, inefficient queries, and parallelism.
+
+- Based on the findings, I will optimize the queries, review indexes, and monitor CPU utilization.
+
+**Example:**
+
+- If a query is consuming high CPU because of repeated table scans, I will check the indexing strategy and optimize the query.
+
+---
+
+### 94. How do you troubleshoot high memory utilization
+
+- If SQL Server memory utilization is high, first I will check the SQL Server memory configuration, especially the Max Server Memory setting.
+
+- Then I will check memory usage using DMVs and identify whether SQL Server is experiencing memory pressure.
+
+- I will also check buffer pool usage, memory grants, and other applications consuming system memory.
+
+- If required, I will adjust the Max Server Memory configuration based on available system memory and workload requirements.
+
+**Example:**
+
+- If SQL Server is consuming almost all available system memory, I will verify the Max Server Memory setting and ensure sufficient memory is available for the operating system.
+
+---
+
+### 95. How do you troubleshoot high disk I/O
+
+- If SQL Server is experiencing high disk I/O, first I will check disk latency, read and write operations, and disk utilization.
+
+- Then I will identify queries performing excessive physical reads and writes using DMVs.
+
+- I will also check execution plans, missing indexes, index fragmentation, and database file performance.
+
+- Based on the findings, I will optimize queries, review indexes, and coordinate with the storage team if there is a disk-level performance issue.
+
+**Example:**
+
+- If a query is performing frequent table scans and reading a large amount of data from disk, I will check whether an appropriate index can reduce physical reads.
+
+---
+
+### 96. What will you do if SQL Server connections are increasing continuously
+
+- If SQL Server connections are increasing continuously, first I will check the number of active and sleeping sessions using DMVs.
+
+- Then I will identify which applications or users are creating more connections.
+
+- I will check for connection leaks, long-running transactions, blocking sessions, and connection pooling issues.
+
+- If required, I will coordinate with the application team to identify and resolve unnecessary connections.
+
+**Example:**
+
+- If an application is opening connections but not closing them properly, the number of connections may increase continuously. I will coordinate with the application team to fix the connection management issue.
+
+---
+
+### 97. What is SQL Server Wait Statistics
+
+- Wait Statistics provide information about what SQL Server sessions are waiting for while executing queries.
+
+- As a DBA, I use wait statistics to identify performance bottlenecks such as CPU pressure, memory pressure, disk I/O, and blocking.
+
+**Some common wait types are:**
+
+- PAGEIOLATCH: Waiting for data pages to be read from disk.
+- LCK_M: Waiting for a lock.
+- CXPACKET: Related to parallel query execution.
+- WRITELOG: Waiting for transaction log writes.
+- SOS_SCHEDULER_YIELD: Indicates a worker yielding the CPU.
+
+---
+
+### 98. What are DMVs?
+
+- DMVs stands for Dynamic Management Views.
+
+- DMVs provide information about the internal health, performance, and activity of SQL Server.
+
+- As a DBA, I use DMVs to monitor running queries, identify blocking sessions, check CPU and memory usage, and troubleshoot performance issues.
+
+**Some commonly used DMVs are:**
+
+- ```sys.dm_exec_requests –``` To identify currently executing requests.
+- ```sys.dm_exec_sessions –``` To check active and connected sessions.
+- ```sys.dm_exec_query_stats –``` To analyze query execution statistics.
+- ```sys.dm_os_wait_stats –``` To analyze SQL Server wait statistics.
+- ```sys.dm_db_index_usage_stats –``` To check index usage.
+
+---
+
+### 99. How do you identify long-running queries
+
+- To identify long-running queries, I use DMVs such as ```sys.dm_exec_requests``` and ```sys.dm_exec_sessions```
+
+- I check the query execution time, CPU time, logical reads, and current status.
+
+- I also use Activity Monitor and Query Store to investigate query performance.
+
+- If a query is taking longer than expected, I check its execution plan, blocking, and wait types to identify the root cause.
+
+**Example:**
+
+```sql
+SELECT
+    session_id,
+    status,
+    command,
+    total_elapsed_time / 1000 AS elapsed_time_seconds,
+    cpu_time,
+    logical_reads
+FROM sys.dm_exec_requests
+WHERE session_id <> @@SPID
+ORDER BY total_elapsed_time DESC;
+```
+
+---
+
+### 100. How do you identify expensive queries
+
+- To identify expensive queries, I use DMVs such as sys.dm_exec_query_stats and Query Store.
+
+- I check queries based on CPU time, logical reads, physical reads, and execution count.
+
+- I also review the execution plans to identify expensive operations such as table scans, index scans, and key lookups.
+
+- Based on the findings, I optimize the queries and review the indexing strategy.
+
+**Example:**
+
+```sql
+SELECT TOP 10
+    total_worker_time / 1000 AS total_cpu_ms,
+    execution_count,
+    total_logical_reads,
+    total_elapsed_time / 1000 AS total_elapsed_ms,
+    SUBSTRING(
+        st.text,
+        (qs.statement_start_offset / 2) + 1,
+        (
+            (
+                CASE
+                    WHEN qs.statement_end_offset = -1
+                    THEN DATALENGTH(st.text)
+                    ELSE qs.statement_end_offset
+                END - qs.statement_start_offset
+            ) / 2
+        ) + 1
+    ) AS query_text
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+ORDER BY total_worker_time DESC;
+```
+
+---
+
+### 101. How do you troubleshoot SQL Server performance issues?
+
+- When troubleshooting SQL Server performance issues, I follow a systematic approach.
+
+- First, I identify the nature of the issue, whether it is related to CPU, memory, disk I/O, blocking, or slow-running queries.
+
+- Then I use DMVs, Activity Monitor, Query Store, and wait statistics to identify the root cause.
+
+- I also check execution plans, indexes, statistics, database growth, and SQL Server error logs.
+
+- After identifying the root cause, I take the necessary corrective action, monitor the server, and verify whether performance has improved.
+
+**Example:**
+
+- If users report that the application is responding slowly, I will check CPU utilization, memory usage, disk latency, blocking sessions, and expensive queries to identify the issue.
+
+----
