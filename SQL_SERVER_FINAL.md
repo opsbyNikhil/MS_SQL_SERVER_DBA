@@ -157,8 +157,19 @@
     - [99. How do you identify long-running queries](#99-how-do-you-identify-long-running-queries)
     - [100. How do you identify expensive queries](#100-how-do-you-identify-expensive-queries)
     - [101. How do you troubleshoot SQL Server performance issues?](#101-how-do-you-troubleshoot-sql-server-performance-issues)
+  - [25. Advanced SQL Server Concepts](#25-advanced-sql-server-concepts)
+    - [102. What is Parameterization](#102-what-is-parameterization)
+    - [103. What is Forced Parameterization](#103-what-is-forced-parameterization)
+    - [104. What is OPTION (RECOMPILE)](#104-what-is-option-recompile)
+    - [105. What is OPTIMIZE FOR UNKNOWN](#105-what-is-optimize-for-unknown)
+    - [106. What is TempDB and why is it important](#106-what-is-tempdb-and-why-is-it-important)
+    - [107. What causes TempDB Contention](#107-what-causes-tempdb-contention)
+    - [108. What is Memory Grant](#108-what-is-memory-grant)
+    - [109. What is Query Parallelism](#109-what-is-query-parallelism)
+    - [110. What is MAXDOP](#110-what-is-maxdop)
+    - [111. What is Cost Threshold for Parallelism](#111-what-is-cost-threshold-for-parallelism)
 
----
+
 
 ## 1. SQL COMMANDS
 
@@ -2712,3 +2723,235 @@ ORDER BY total_worker_time DESC;
 - If users report that the application is responding slowly, I will check CPU utilization, memory usage, disk latency, blocking sessions, and expensive queries to identify the issue.
 
 ----
+
+## 25. Advanced SQL Server Concepts
+
+### 102. What is Parameterization
+
+- Parameterization is a technique in SQL Server where we replace constant values in a SQL query with parameters.
+
+- It allows SQL Server to reuse the same execution plan for different input values instead of generating a new execution plan for every query.
+
+- It helps reduce compilation overhead and improves query performance.
+
+**Example:**
+
+**Without Parameterization:**
+
+```sql
+SELECT * FROM Employee WHERE EmployeeID = 101;
+
+SELECT * FROM Employee WHERE EmployeeID = 102;
+```
+
+**With Parameterization:**
+
+```sql
+SELECT * FROM Employee WHERE EmployeeID = @EmployeeID;
+```
+
+---
+
+### 103. What is Forced Parameterization
+
+- Forced Parameterization is a database-level setting in SQL Server that automatically converts eligible constant values in SQL queries into parameters.
+
+- It helps SQL Server reuse execution plans for similar queries and reduces unnecessary query compilations.
+
+- As a DBA, I can enable it using the ALTER DATABASE command.
+
+**Example:**
+
+```sql
+ALTER DATABASE EmployeeDB
+SET PARAMETERIZATION FORCED;
+```
+
+**To check the setting:**
+
+```sql
+SELECT name, is_parameterization_forced
+FROM sys.databases
+WHERE name = 'EmployeeDB';
+```
+
+---
+
+### 104. What is OPTION (RECOMPILE)
+
+- OPTION (RECOMPILE) is a query hint in SQL Server that instructs SQL Server to generate a new execution plan every time the query executes.
+
+- It is useful when parameter values change frequently and different parameter values require different execution plans.
+
+- It helps avoid performance issues caused by parameter sniffing in certain situations.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE Salary > @Salary
+OPTION (RECOMPILE);
+```
+
+---
+
+### 105. What is OPTIMIZE FOR UNKNOWN
+
+- OPTIMIZE FOR UNKNOWN is a query hint in SQL Server that instructs the Query Optimizer to generate an execution plan using average data distribution instead of using the actual parameter value.
+
+- It is useful when different parameter values produce different execution plans and parameter sniffing causes performance issues.
+
+**Example:**
+
+```sql
+SELECT *
+FROM Employee
+WHERE Salary > @Salary
+OPTION (OPTIMIZE FOR UNKNOWN);
+```
+
+---
+
+### 106. What is TempDB and why is it important
+
+- TempDB is a system database in SQL Server that is used to store temporary objects and intermediate results during query execution.
+
+- It is used for temporary tables, table variables, sorting operations, hash operations, row versioning, and other internal SQL Server operations.
+
+- TempDB is important because many SQL Server operations depend on it for temporary storage and query processing.
+
+- As a DBA, I monitor TempDB space usage, file growth, and contention to maintain database performance.
+
+**Example:**
+
+```sql
+CREATE TABLE #TempEmployee
+(
+    ID INT,
+    Name VARCHAR(50)
+);
+```
+
+---
+
+### 107. What causes TempDB Contention
+
+- TempDB contention occurs when multiple SQL Server sessions compete for the same TempDB resources at the same time.
+
+- It can happen due to heavy temporary table usage, frequent temporary object creation and deletion, and allocation page contention.
+
+- It can affect query performance and increase query waiting time.
+
+**As a DBA, I troubleshoot TempDB contention by:**
+
+1. Monitoring TempDB wait statistics.
+2. Checking the number and size of TempDB data files.
+3. Identifying queries that heavily use TempDB.
+4. Optimizing queries that create unnecessary temporary objects.
+5. Configuring appropriate TempDB data files.
+
+**Useful DMV:**
+
+```sql
+SELECT *
+FROM sys.dm_os_wait_stats
+WHERE wait_type LIKE 'PAGELATCH%';
+```
+
+---
+
+### 108. What is Memory Grant
+
+- A Memory Grant is the amount of memory allocated by SQL Server to a query during execution.
+
+- SQL Server provides memory grants mainly for memory-intensive operations such as sorting and hash joins.
+
+- If a query does not get enough memory, it may use TempDB to store intermediate data, which can affect query performance.
+
+- As a DBA, I monitor memory grants to identify queries waiting for memory or using more memory than required.
+
+**Useful DMV:**
+
+```sql
+SELECT
+    session_id,
+    requested_memory_kb,
+    granted_memory_kb,
+    used_memory_kb,
+    max_used_memory_kb
+FROM sys.dm_exec_query_memory_grants;
+```
+
+---
+
+### 109. What is Query Parallelism
+
+- Query Parallelism is a feature in SQL Server where a single query is executed using multiple CPU cores simultaneously.
+
+- SQL Server divides the query execution work among multiple worker threads to improve query performance.
+
+- It is generally useful for large and complex queries that require more processing.
+
+- However, excessive parallelism can increase CPU utilization and affect overall server performance.
+
+**Example:**
+
+- Suppose a query needs to process 10 lakh records.
+
+- Instead of processing everything using a single worker thread, SQL Server may divide the workload among multiple worker threads.
+
+---
+
+### 110. What is MAXDOP
+
+- **MAXDOP** stands for Maximum Degree of Parallelism.
+
+- It is a SQL Server configuration setting that controls the maximum number of processors or logical CPUs that a parallel query can use within a single NUMA node.
+
+- As a DBA, I configure MAXDOP based on the server's CPU architecture and workload requirements.
+
+- It helps control parallel query execution and avoid excessive CPU consumption.
+
+**Example:**
+
+```sql
+EXEC sp_configure 'max degree of parallelism', 4;
+RECONFIGURE;
+```
+
+- Here, MAXDOP is set to 4, which means a parallel query can use up to four logical processors, subject to SQL Server's other parallelism limits.
+
+**To check the current setting:**
+
+```sql
+SELECT
+    name,
+    value_in_use
+FROM sys.configurations
+WHERE name = 'max degree of parallelism';
+```
+
+---
+
+### 111. What is Cost Threshold for Parallelism
+
+- Cost Threshold for Parallelism is a SQL Server configuration setting that determines when the Query Optimizer considers a parallel execution plan for a query.
+
+- It is based on the estimated cost of executing the query, not the actual execution time.
+
+- If the estimated cost of a query exceeds the configured threshold, SQL Server considers parallel execution.
+
+- The default value is 5.
+
+- As a DBA, I review and configure this setting based on the server workload to avoid unnecessary parallel execution for small queries.
+
+**Example:**
+
+```sql
+EXEC sp_configure
+    'cost threshold for parallelism', 25;
+RECONFIGURE;
+```
+
+- Here, the cost threshold is changed from the default value of 5 to 25.
