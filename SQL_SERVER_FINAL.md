@@ -2519,6 +2519,12 @@ COMMIT;
 
 - If a query is consuming high CPU because of repeated table scans, I will check the indexing strategy and optimize the query.
 
+| DMV                       | Purpose                                                            |
+| ------------------------- | ------------------------------------------------------------------ |
+| `sys.dm_exec_query_stats` | Identifies queries consuming high CPU historically (while cached). |
+| `sys.dm_exec_requests`    | Checks CPU consumption of currently executing queries.             |
+| `sys.dm_os_schedulers`    | Helps identify CPU scheduling pressure.                            |
+
 ---
 
 ### 94. How do you troubleshoot high memory utilization
@@ -2534,6 +2540,13 @@ COMMIT;
 **Example:**
 
 - If SQL Server is consuming almost all available system memory, I will verify the Max Server Memory setting and ensure sufficient memory is available for the operating system.
+
+| DMV                               | Purpose                                                           |
+| --------------------------------- | ----------------------------------------------------------------- |
+| `sys.dm_os_process_memory`        | Checks SQL Server process memory usage.                           |
+| `sys.dm_os_sys_memory`            | Checks total and available system memory.                         |
+| `sys.dm_exec_query_memory_grants` | Checks query memory grants.                                       |
+| `sys.dm_os_memory_clerks`         | Identifies memory consumption by different SQL Server components. |
 
 ---
 
@@ -2551,6 +2564,13 @@ COMMIT;
 
 - If a query is performing frequent table scans and reading a large amount of data from disk, I will check whether an appropriate index can reduce physical reads.
 
+| DMV                            | Purpose                                                  |
+| ------------------------------ | -------------------------------------------------------- |
+| `sys.dm_io_virtual_file_stats` | Checks database file read/write activity and latency.    |
+| `sys.dm_exec_query_stats`      | Identifies queries performing high physical reads.       |
+| `sys.dm_os_wait_stats`         | Identifies I/O-related wait statistics.                  |
+| `sys.dm_exec_requests`         | Checks currently running queries and their I/O activity. |
+
 ---
 
 ### 96. What will you do if SQL Server connections are increasing continuously
@@ -2566,6 +2586,13 @@ COMMIT;
 **Example:**
 
 - If an application is opening connections but not closing them properly, the number of connections may increase continuously. I will coordinate with the application team to fix the connection management issue.
+
+| DMV                       | Purpose                              |
+| ------------------------- | ------------------------------------ |
+| `sys.dm_exec_connections` | Checks established connections.      |
+| `sys.dm_exec_sessions`    | Checks active and sleeping sessions. |
+| `sys.dm_exec_requests`    | Checks currently executing requests. |
+| `sys.dm_exec_query_stats` | Checks query execution statistics.   |
 
 ---
 
