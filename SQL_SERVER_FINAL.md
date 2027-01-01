@@ -2659,7 +2659,7 @@ ORDER BY total_elapsed_time DESC;
 
 ### 100. How do you identify expensive queries
 
-- To identify expensive queries, I use DMVs such as sys.dm_exec_query_stats and Query Store.
+- To identify expensive queries, I use DMVs such as ```sys.dm_exec_query_stats``` and Query Store.
 
 - I check queries based on CPU time, logical reads, physical reads, and execution count.
 
